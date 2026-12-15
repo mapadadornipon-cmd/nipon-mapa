@@ -1,0 +1,234 @@
+[
+ {
+  "id": "2026-12-16-1230",
+  "data": "2026-12-16",
+  "hora": "12:30",
+  "modelo": "mapa",
+  "fundo": "preto",
+  "titulo": "A dor tem um mapa.",
+  "texto": "Antes de tratar, é preciso ler o corpo.",
+  "legenda": "A dor raramente aparece por acaso. Tem um sítio, um padrão e uma história.\n\nÉ isso que o método NIPON MAPA lê:\nM de Mapear · A de Analisar · P de Personalizar · A de Acompanhar.\n\nNesta página partilhamos o que 22 anos de terapias japonesas nos ensinaram sobre a dor do dia a dia.\n\nSiga para aprender a escutar o seu corpo.\n\n#mapadador #terapiasjaponesas #dor #bemestar #lisboa",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-16-1230.jpg"
+ },
+ {
+  "id": "2026-12-16-1900",
+  "data": "2026-12-16",
+  "hora": "19:00",
+  "modelo": "lista",
+  "fundo": "branco",
+  "zonas": [
+   "pescoco"
+  ],
+  "titulo": "3 sinais de que o seu pescoço pede uma pausa",
+  "itens": [
+   "Rigidez ao virar a cabeça",
+   "Dor de cabeça ao fim do dia",
+   "Ombros a subir quando está concentrado"
+  ],
+  "legenda": "Reconhece algum destes sinais? 👇\n\nO pescoço avisa muito antes de doer a sério. Ouvir estes sinais cedo faz toda a diferença.\n\nGuarde este post para se lembrar amanhã ao computador.\n\n#pescoço #postura #trabalhoaocomputador #dor #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-16-1900.jpg"
+ },
+ {
+  "id": "2026-12-17-1230",
+  "data": "2026-12-17",
+  "hora": "12:30",
+  "modelo": "capa",
+  "fundo": "branco",
+  "zonas": [
+   "pescoco",
+   "ombros"
+  ],
+  "sobre": "Sabia que…",
+  "titulo": "No Japão, os ombros tensos têm nome: katakori.",
+  "texto": "肩こり · ombros rígidos",
+  "legenda": "Katakori (肩こり) é a palavra japonesa para a rigidez no pescoço e nos ombros.\n\nÉ tão comum que tem nome próprio. E é cada vez mais comum por cá: horas ao computador, telemóvel na mão, stress.\n\nSente os ombros \"colados\" às orelhas ao fim do dia? Conte-nos nos comentários.\n\n#katakori #ombros #pescoço #terapiasjaponesas #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-17-1230.jpg"
+ },
+ {
+  "id": "2026-12-17-1900",
+  "data": "2026-12-17",
+  "hora": "19:00",
+  "modelo": "passos",
+  "fundo": "preto",
+  "zonas": [
+   "ombros"
+  ],
+  "sobre": "1 minuto",
+  "titulo": "Solte os ombros",
+  "itens": [
+   "Sentado, braços soltos ao lado do corpo.",
+   "Suba os ombros até às orelhas e inspire.",
+   "Deixe-os cair de uma vez, a expirar.",
+   "Faça 5 vezes, devagar."
+  ],
+  "legenda": "Um minuto, sem sair da cadeira. 🧘\n\nEste gesto simples ajuda a libertar a tensão acumulada nos ombros ao longo do dia.\n\nSe sentir dor ao fazer, pare.\n\nGuarde e partilhe com quem passa o dia ao computador.\n\n#ombros #exercicio #pausaativa #katakori #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-17-1900.jpg"
+ },
+ {
+  "id": "2026-12-18-1230",
+  "data": "2026-12-18",
+  "hora": "12:30",
+  "modelo": "capa",
+  "fundo": "branco",
+  "zonas": [
+   "lombar"
+  ],
+  "sobre": "Pergunta frequente",
+  "titulo": "Porque é que a lombar dói mais de manhã?",
+  "texto": "Horas parado, músculos frios e uma posição a dormir que não ajuda.",
+  "legenda": "Acorda com a lombar presa e vai melhorando ao longo do dia?\n\nDepois de horas parado, os músculos e as articulações ficam mais rígidos. A posição em que dorme e o colchão também contam.\n\nNo domingo à noite partilhamos uma posição que ajuda. Siga para não perder.\n\nSe a dor for forte ou não melhorar, fale com o seu médico.\n\n#lombar #dornascostas #manha #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-18-1230.jpg"
+ },
+ {
+  "id": "2026-12-18-1900",
+  "data": "2026-12-18",
+  "hora": "19:00",
+  "modelo": "lista",
+  "fundo": "preto",
+  "zonas": [
+   "pescoco",
+   "lombar"
+  ],
+  "titulo": "Ao computador: 4 ajustes que o corpo agradece",
+  "itens": [
+   "Topo do ecrã à altura dos olhos",
+   "Pés bem apoiados no chão",
+   "Cotovelos a 90 graus",
+   "Levantar-se a cada 45 minutos"
+  ],
+  "legenda": "Pequenos ajustes, menos tensão ao fim do dia. 💻\n\nQual destes já faz? E qual vai começar amanhã?\n\nGuarde para rever a sua secretária.\n\n#postura #ergonomia #teletrabalho #pescoço #lombar #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-18-1900.jpg"
+ },
+ {
+  "id": "2026-12-19-1230",
+  "data": "2026-12-19",
+  "hora": "12:30",
+  "modelo": "mito",
+  "fundo": "branco",
+  "titulo": "Estalar o pescoço resolve a tensão.",
+  "resposta": "Mito",
+  "texto": "O alívio do estalido é passageiro. A tensão volta, porque a causa continua lá.",
+  "legenda": "Mito ou verdade? 🤔\n\nO estalido pode dar uma sensação rápida de alívio, mas não trata a origem da tensão. E fazê-lo com força, muitas vezes ao dia, não é boa ideia.\n\nO que ajuda a sério é perceber de onde vem a tensão.\n\n#mitoouverdade #pescoço #tensao #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-19-1230.jpg"
+ },
+ {
+  "id": "2026-12-19-1900",
+  "data": "2026-12-19",
+  "hora": "19:00",
+  "modelo": "capa",
+  "fundo": "preto",
+  "zonas": [
+   "cabeca",
+   "ombros",
+   "costas"
+  ],
+  "sobre": "Corpo e stress",
+  "titulo": "O stress também se instala no corpo.",
+  "texto": "Maxilar apertado, ombros presos, respiração curta.",
+  "legenda": "Onde é que o stress se instala em si? 👇\n\nMuitas pessoas sentem-no no maxilar, nos ombros ou entre as omoplatas. Reparar nisso é o primeiro passo para soltar.\n\nHoje à noite, antes de dormir: solte o maxilar e respire fundo 3 vezes.\n\n#stress #maxilar #ombros #bemestar #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-19-1900.jpg"
+ },
+ {
+  "id": "2026-12-20-1230",
+  "data": "2026-12-20",
+  "hora": "12:30",
+  "modelo": "capa",
+  "fundo": "branco",
+  "sobre": "Terapias japonesas",
+  "titulo": "Shiatsu: pressão com os dedos, em pontos precisos.",
+  "texto": "指圧 · shi (dedo) + atsu (pressão)",
+  "legenda": "Shiatsu (指圧) quer dizer \"pressão com os dedos\".\n\nÉ uma terapia japonesa em que a terapeuta trabalha pontos e linhas do corpo, com pressão firme e ritmo calmo, para libertar a tensão.\n\nJá experimentou? Conte-nos como foi.\n\n#shiatsu #terapiasjaponesas #massagem #lisboa #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-20-1230.jpg"
+ },
+ {
+  "id": "2026-12-20-1900",
+  "data": "2026-12-20",
+  "hora": "19:00",
+  "modelo": "passos",
+  "fundo": "preto",
+  "zonas": [
+   "lombar"
+  ],
+  "sobre": "Antes de dormir",
+  "titulo": "A posição que alivia a lombar",
+  "itens": [
+   "Deite-se de lado.",
+   "Dobre ligeiramente os joelhos.",
+   "Ponha uma almofada entre os joelhos.",
+   "A coluna fica alinhada e a lombar descansa."
+  ],
+  "legenda": "Prometido na sexta, aqui está. 🌙\n\nDe lado, com uma almofada entre os joelhos, a anca e a coluna ficam mais alinhadas durante a noite.\n\nExperimente esta noite e conte-nos amanhã.\n\n#lombar #dormirbem #postura #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-20-1900.jpg"
+ },
+ {
+  "id": "2026-12-21-1230",
+  "data": "2026-12-21",
+  "hora": "12:30",
+  "modelo": "capa",
+  "fundo": "branco",
+  "zonas": [
+   "cabeca",
+   "pescoco"
+  ],
+  "sobre": "Dor de cabeça",
+  "titulo": "Às vezes, a dor de cabeça começa no pescoço.",
+  "texto": "Tensão no pescoço e nos ombros pode subir até à cabeça.",
+  "legenda": "Dor de cabeça ao fim do dia, depois de horas ao computador?\n\nA tensão nos músculos do pescoço e dos ombros pode ser uma das origens. Por isso, olhar só para a cabeça às vezes não chega.\n\nDores de cabeça fortes, súbitas ou diferentes do habitual devem ser vistas por um médico.\n\n#dordecabeca #pescoço #tensao #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-21-1230.jpg"
+ },
+ {
+  "id": "2026-12-21-1900",
+  "data": "2026-12-21",
+  "hora": "19:00",
+  "modelo": "cta",
+  "fundo": "preto",
+  "sobre": "App grátis",
+  "titulo": "Quanto lhe dói hoje, de 0 a 10?",
+  "texto": "Marque no mapa do corpo e veja a sua dor descer semana a semana.",
+  "botao": "Link na bio",
+  "legenda": "Quanto lhe dói hoje, de 0 a 10? Responda nos comentários. 👇\n\nCriámos uma app grátis para registar a sua dor em 20 segundos por dia: marca onde dói, vê a evolução e recebe dicas das nossas terapeutas.\n\nOs seus registos ficam só no seu telemóvel.\n\nLink na bio.\n\n#mapadador #dor #app #bemestar",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-21-1900.jpg"
+ },
+ {
+  "id": "2026-12-22-1230",
+  "data": "2026-12-22",
+  "hora": "12:30",
+  "modelo": "capa",
+  "fundo": "branco",
+  "zonas": [
+   "pes"
+  ],
+  "sobre": "Terapias japonesas",
+  "titulo": "Ashi Tsubo: os pés também contam.",
+  "texto": "足ツボ · ashi (pé) + tsubo (ponto)",
+  "legenda": "Ashi Tsubo (足ツボ) é a terapia japonesa dos pontos dos pés.\n\nPassamos o dia em cima deles e quase nunca lhes damos atenção. Uma sessão de Ashi Tsubo trabalha os pontos dos pés com pressão firme, para relaxar o corpo todo.\n\nOs seus pés estão cansados ao fim do dia?\n\n#ashitsubo #pes #terapiasjaponesas #relaxar #mapadador",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-22-1230.jpg"
+ },
+ {
+  "id": "2026-12-22-1900",
+  "data": "2026-12-22",
+  "hora": "19:00",
+  "modelo": "cta",
+  "fundo": "branco",
+  "sobre": "Teste de 1 minuto",
+  "titulo": "Descubra o seu perfil de dor.",
+  "texto": "6 perguntas rápidas sobre onde, quando e como dói.",
+  "botao": "Link na bio",
+  "legenda": "Ecrã, lombar, stress ou dor que já dura há muito?\n\nResponda a 6 perguntas rápidas e descubra o seu perfil de dor, com conselhos para o seu caso.\n\nLeva 1 minuto. Link na bio.\n\n#mapadador #dor #teste #bemestar",
+  "estado": "rascunho",
+  "imagem": "posts/2026-12-16/2026-12-22-1900.jpg"
+ }
+]
