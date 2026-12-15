@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+  command = "echo sem-build"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/club-admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

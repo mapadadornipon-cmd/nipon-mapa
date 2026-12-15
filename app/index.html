@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NIPON MAPA app</title>
+<meta name="claude:search" content="App de diário da dor: a pessoa toca no mapa do corpo onde dói, dá uma nota de 0 a 10, vê a evolução num gráfico e recebe dicas de postura, sono e exercícios. Tem uma área para membros desbloqueada com código. Branco, preto e vermelho, com barra de separadores em baixo. Web app instalável, diário de sintomas, tracker de dor.">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NIPON MAPA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--soft:#5b5b5b;--red:#c8102e;--deep:#8e0b20;--pink:#fdeef0;--mist:#f6f3f2;--line:#e6e1df;--tab:64px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(28px,7vw,40px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0 0 .9em}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+.top img{height:40px;width:auto}
+.top{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:40px;width:auto}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.icon svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8}
+main{max-width:640px;margin:0 auto;padding:20px 16px calc(var(--tab) + 32px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{height:var(--tab);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:500;color:var(--soft);cursor:pointer}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tabs button[aria-current=page]{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.full{width:100%}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.small{font-size:14px;color:var(--soft)}
+.card{background:var(--mist);border-radius:18px;padding:20px;margin-bottom:16px}
+.card.dark{background:var(--ink);color:#fff}.card.dark p{color:#ddd}
+.card.red{background:var(--red);color:#fff}.card.red p{color:#ffe3e7}
+.card.red .btn{background:#fff;color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:12px}
+input[type=text],input[type=tel],input[type=email],input[type=time],textarea{display:block;width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;margin-top:6px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--red);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.erro{color:var(--red);font-size:14px;min-height:1.2em}
+/* boas-vindas */
+.boas{text-align:center;padding-top:8px}
+.boas img{width:min(240px,60vw);margin:0 auto 12px;display:block}
+.lista{list-style:none;padding:0;margin:16px 0 24px;text-align:left;display:grid;gap:12px}
+.lista li{display:flex;gap:12px;align-items:flex-start}
+.lista li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #f6c9d0;margin-top:6px}
+/* mapa */
+.mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:520px){.mapa{grid-template-columns:1fr}}
+.corpo{width:100%;max-width:260px;margin:0 auto;display:block;touch-action:manipulation}
+.corpo .sil{fill:#f3eeec;stroke:#111;stroke-width:1.6;stroke-linejoin:round}
+.corpo .lim{fill:none;stroke-linecap:round}
+.corpo .z{cursor:pointer}
+.corpo .z circle.h{fill:transparent}
+.corpo .z circle.p{fill:#fff;stroke:var(--red);stroke-width:2.5}
+.corpo .z.on circle.p{fill:var(--red)}
+.corpo .z text{font:600 11px Montserrat,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.corpo .z.sel circle.p{stroke:#111;stroke-width:3}
+.zl{display:grid;gap:10px}
+.zitem{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.zitem.sel{border-color:var(--red)}
+.zitem .row{justify-content:space-between}
+.zitem b{font-size:15px}
+.zitem output{font:700 20px "Playfair Display",serif;color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--red);background:var(--pink);color:var(--deep);font-weight:600}
+.cinco{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 4px}
+.cinco button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.cinco button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.leg{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:14px}
+.ok{display:flex;align-items:center;gap:10px;background:#eef8f1;color:#17663a;border-radius:12px;padding:12px 14px;font-weight:500;margin-bottom:16px}
+.oferta{background:#fff;border:2px solid var(--red);margin-top:20px}
+.oferta .preco{font-size:18px;margin:4px 0 12px}.oferta .preco b{font:700 34px/1 "Playfair Display",serif;color:var(--red)}.oferta .preco s{color:var(--soft)}
+.linha{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.linha li{background:var(--mist);border-radius:10px;padding:10px 12px;font-size:15px}
+.linha b{display:block;color:var(--red);font-size:14px}
+/* evolução */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:var(--mist);border-radius:14px;padding:14px}
+.stats b{display:block;font:700 28px/1.1 "Playfair Display",serif}
+.stats span{font-size:13px;color:var(--soft)}
+.stats .down b{color:#17663a}.stats .up b{color:var(--red)}
+.graf{width:100%;height:220px;display:block}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--red)}
+.bar em{font-style:normal;font-weight:600;text-align:right}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-bottom:14px}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* dicas */
+details.dica{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+details.dica summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+details.dica summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
+details.dica[open] summary::after{content:"–"}
+details.dica summary b{font:600 18px "Playfair Display",serif;display:block}
+details.dica summary span{font-size:13px;color:var(--soft)}
+details.dica ol{margin:12px 0 0;padding-left:22px}
+details.dica li{margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--deep);background:var(--pink);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+/* club */
+.prog{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.prog label{display:flex;gap:12px;align-items:flex-start;margin:0;font-weight:400;background:#fff;border-radius:12px;padding:12px;border:1.5px solid var(--line)}
+.prog input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:1px}
+.prog b{display:block;font-size:14px;color:var(--red)}
+.meter{height:8px;background:#fff;border-radius:4px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--red)}
+/* folha */
+.folha{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.folha>div{background:#fff;width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.aviso{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.install{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:16px;padding:14px;margin-bottom:16px}
+.install img{width:44px;height:44px;border-radius:10px;flex:none;background:#fff}
+.install p{margin:0;font-size:14px;color:#ddd}.install b{color:#fff}
+.install .x{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;min-width:44px;min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.vista{animation:ent .25s ease-out}@keyframes ent{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="top">
+ <img src="../img/logo-horizontal.jpg" alt="NIPON MAPA" width="120" height="40">
+ <button class="icon" id="bPerfil" type="button" aria-label="Perfil e definições" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+</header>
+
+<main id="main">
+ <!-- Boas-vindas -->
+ <section id="v-boas" class="vista boas" hidden>
+  <img src="../img/simbolo.jpg" alt="Costas com pontos de dor marcados a vermelho" width="1000" height="989">
+  <h1>O seu diário da dor</h1>
+  <p class="small">Pelas terapeutas da NIPON · Terapias Japonesas, 22 anos em Telheiras</p>
+  <ul class="lista">
+   <li><span><b>Registe em 20 segundos</b> onde dói e quanto, no mapa do corpo.</span></li>
+   <li><span><b>Veja a evolução</b> semana a semana, e perceba o que a agrava.</span></li>
+   <li><span><b>Receba dicas</b> de postura, sono e movimento para o seu caso.</span></li>
+  </ul>
+  <form id="fBoas" novalidate style="text-align:left">
+   <label for="iNome">Nome<input type="text" id="iNome" autocomplete="given-name"></label>
+   <label for="iTel">Telemóvel<input type="tel" id="iTel" autocomplete="tel" inputmode="tel" placeholder="9xx xxx xxx"></label>
+   <label for="iEmail">Email (opcional)<input type="email" id="iEmail" autocomplete="email"></label>
+   <label class="check"><input type="checkbox" id="iOk"> Aceito que a NIPON guarde o meu nome e contacto para me enviar informação sobre a app e os seus serviços. Posso pedir a eliminação a qualquer momento.</label>
+   <label class="check"><input type="checkbox" id="iNews"> Quero receber dicas e novidades por WhatsApp ou email (opcional).</label>
+   <p class="small">Os seus registos de dor ficam <b>só neste telemóvel</b>. A NIPON não os vê, a menos que os partilhe.</p>
+   <div class="erro" id="eBoas" role="alert"></div>
+   <button class="btn full" type="submit">Começar</button>
+  </form>
+ </section>
+
+ <!-- Hoje -->
+ <section id="v-hoje" class="vista" hidden>
+  <div id="instalar"></div>
+  <h1 id="ola">Como está hoje?</h1>
+  <p class="small" id="sequencia"></p>
+  <div id="jaReg"></div>
+  <div class="mapa">
+   <svg class="corpo" id="corpo" viewBox="0 0 200 410" role="group" aria-label="Mapa do corpo: toque onde dói"></svg>
+   <div>
+    <p class="small" id="dicaMapa">Toque nos pontos do corpo onde sente dor ou tensão.</p>
+    <div class="zl" id="zl"></div>
+   </div>
+  </div>
+  <div style="margin-top:20px">
+   <h3>Como dormiu?</h3>
+   <div class="cinco" id="sono"></div><div class="leg"><span>Muito mal</span><span>Muito bem</span></div>
+   <h3>Nível de stress</h3>
+   <div class="cinco" id="stress"></div><div class="leg"><span>Calmo</span><span>Muito stress</span></div>
+   <label for="nota">Nota (opcional)<textarea id="nota" placeholder="Ex.: muitas horas ao computador, dormi de lado…"></textarea></label>
+   <button class="btn full" id="guardar" type="button">Guardar o dia</button>
+  </div>
+  <div id="alerta"></div>
+  <p class="aviso">Esta app é educativa e não faz diagnósticos. Se a dor for intensa e súbita, ou vier com febre, dormência, perda de força ou dor no peito, procure um médico ou ligue 112.</p>
+ </section>
+
+ <!-- Evolução -->
+ <section id="v-evo" class="vista" hidden>
+  <h1>A sua evolução</h1>
+  <div class="seg" role="group" aria-label="Período"><button type="button" data-d="7">7 dias</button><button type="button" data-d="30">30 dias</button><button type="button" data-d="90">90 dias</button></div>
+  <div id="evo"></div>
+ </section>
+
+ <!-- Dicas -->
+ <section id="v-dicas" class="vista" hidden>
+  <h1>Dicas para uma vida com menos dor</h1>
+  <div id="dicaHoje"></div>
+  <div class="chips" id="fDicas" style="margin-bottom:14px"></div>
+  <div id="dicas"></div>
+  <p class="aviso">Faça os exercícios devagar e sem dor. Se algum movimento aumentar a dor, pare. Em caso de lesão recente ou cirurgia, fale primeiro com o seu médico.</p>
+ </section>
+
+ <!-- CLUB -->
+ <section id="v-club" class="vista" hidden></section>
+</main>
+
+<nav class="tabs" id="tabs" hidden>
+ <button type="button" data-v="hoje"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M7 21l1.5-7L6 10l6-2 6 2-2.5 4L17 21"/></svg>Hoje</button>
+ <button type="button" data-v="evo"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Evolução</button>
+ <button type="button" data-v="dicas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Dicas</button>
+ <button type="button" data-v="club"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>CLUB</button>
+</nav>
+
+<div id="folha" class="folha" hidden><div id="folhaIn" role="dialog" aria-modal="true"></div></div>
+
+<form name="app-utilizadores" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="tel"><input name="email"><input name="novidades"><input name="consentimento"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"></form>
+<script>
+{
+const NUM='351917448484', KEY='nipon-app-v1';
+const enc=o=>Object.entries(o).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v??'')).join('&');
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=t=>'https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const diaD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const curto=s=>{const [y,m,d]=s.split('-');return d+'/'+m};
+
+const Z=[
+ {id:'cabeca',n:'Cabeça e maxilar',p:[[100,34]]},
+ {id:'pescoco',n:'Pescoço',p:[[100,72]]},
+ {id:'ombros',n:'Ombros',p:[[66,94],[134,94]]},
+ {id:'costas',n:'Costas (zona alta)',p:[[100,122]]},
+ {id:'lombar',n:'Lombar',p:[[100,182]]},
+ {id:'ancas',n:'Ancas',p:[[78,222],[122,222]]},
+ {id:'maos',n:'Punhos e mãos',p:[[30,226],[170,226]]},
+ {id:'joelhos',n:'Joelhos',p:[[82,300],[118,300]]},
+ {id:'pes',n:'Pés',p:[[80,388],[120,388]]}
+];
+const ZN=Object.fromEntries(Z.map(z=>[z.id,z.n]));
+
+const DICAS=[
+ {z:'pescoco',t:'Queixo para trás',d:'1 minuto · alivia o pescoço de ecrã',s:['Sentado, costas direitas, olhe em frente.','Leve o queixo para trás, como se fizesse "papada", sem baixar a cabeça.','Mantenha 3 segundos e solte. Repita 10 vezes, 3 vezes ao dia.']},
+ {z:'pescoco',t:'O ecrã à altura dos olhos',d:'Postura · trabalho',s:['O topo do ecrã deve ficar à altura dos olhos.','No portátil, use um suporte ou livros e um teclado à parte.','Ao telemóvel, suba o telemóvel em vez de baixar a cabeça.']},
+ {z:'ombros',t:'Rodar os ombros',d:'1 minuto · a cada 45 minutos sentado',s:['Suba os ombros em direção às orelhas.','Leve-os para trás e deixe-os cair devagar.','Faça 10 rotações para trás. Respire fundo no fim.']},
+ {z:'ombros',t:'Abrir o peito na porta',d:'2 minutos · contraria a postura curvada',s:['Apoie o antebraço na ombreira de uma porta, cotovelo à altura do ombro.','Dê um pequeno passo em frente até sentir esticar o peito.','Mantenha 30 segundos de cada lado, sem dor.']},
+ {z:'costas',t:'Gato e vaca',d:'2 minutos · mobilidade da coluna',s:['De gatas, mãos por baixo dos ombros e joelhos por baixo das ancas.','Ao inspirar, deixe a barriga descer e olhe em frente.','Ao expirar, arredonde as costas e olhe para o umbigo. Repita 8 vezes, devagar.']},
+ {z:'lombar',t:'Joelhos ao peito',d:'1 minuto · alivia a lombar ao acordar',s:['Deitado de costas, dobre os joelhos.','Puxe um joelho ao peito com as mãos, 20 segundos.','Troque de perna e depois os dois juntos. Respire devagar.']},
+ {z:'lombar',t:'Sentar sem castigar a lombar',d:'Postura · trabalho',s:['Os dois pés bem apoiados no chão.','Costas encostadas ao encosto; uma almofada pequena na zona lombar ajuda.','Levante-se pelo menos uma vez por hora, nem que seja para beber água.']},
+ {z:'ancas',t:'Abrir as ancas',d:'2 minutos · para quem passa o dia sentado',s:['Deitado de costas, cruze o tornozelo direito sobre o joelho esquerdo.','Puxe a perna esquerda em direção ao peito até sentir a anca direita esticar.','Mantenha 30 segundos de cada lado.']},
+ {z:'maos',t:'Pausa para os punhos',d:'1 minuto · teclado e rato',s:['Estique o braço à frente, palma para cima.','Com a outra mão, puxe suavemente os dedos para baixo, 15 segundos.','Repita com a palma para baixo e troque de mão.']},
+ {z:'joelhos',t:'Joelhos que agradecem',d:'2 minutos · fortalecer sem impacto',s:['Sentado, estique uma perna até ficar direita e mantenha 5 segundos.','Baixe devagar. Faça 10 vezes de cada lado.','Caminhar em terreno plano todos os dias ajuda mais do que esforço intenso ao fim de semana.']},
+ {z:'pes',t:'Bola debaixo do pé',d:'2 minutos · alivia pés cansados',s:['Sentado, ponha uma bola de ténis debaixo do pé descalço.','Role-a do calcanhar aos dedos com pressão confortável, 1 minuto.','Troque de pé. No Ashi Tsubo trabalhamos estes pontos com as mãos.']},
+ {z:'cabeca',t:'Soltar o maxilar',d:'1 minuto · stress e dores de cabeça de tensão',s:['Afaste ligeiramente os dentes e deixe a língua descansar no céu da boca.','Massaje com dois dedos, em círculos, o músculo à frente da orelha, 30 segundos.','Repare ao longo do dia se está a apertar os dentes.']},
+ {z:'stress',t:'Respiração 4-6',d:'2 minutos · antes de dormir',s:['Inspire pelo nariz durante 4 segundos.','Expire devagar pela boca durante 6 segundos.','Repita durante 2 minutos. Expirar mais tempo do que inspirar ajuda o corpo a desligar.']},
+ {z:'stress',t:'Desligar 30 minutos antes',d:'Sono',s:['Afaste o telemóvel 30 minutos antes de deitar.','Luz baixa e quarto fresco.','Se a cabeça não desliga, escreva num papel o que tem para fazer amanhã.']},
+ {z:'geral',t:'Calor húmido',d:'10 minutos · tensão muscular',s:['Uma toalha morna e húmida, ou um saco de água quente envolvido num pano.','Aplique 10 a 15 minutos na zona tensa.','Não use calor em lesões recentes, inchadas ou quentes: aí, fale primeiro com um profissional.']},
+ {z:'geral',t:'Caminhar depois de comer',d:'10 minutos · mobilidade geral',s:['Uma caminhada calma de 10 minutos depois do almoço ou do jantar.','Mexe as ancas, solta a coluna e ajuda a digestão.','É dos hábitos com melhor relação esforço-benefício.']}
+];
+
+const PROGS=[
+ {id:'pescoco7',t:'Pescoço livre em 7 dias',z:'pescoco',d:['Queixo para trás, 3 vezes ao dia','Subir o ecrã à altura dos olhos','Rodar os ombros a cada 45 minutos','Abrir o peito na porta, 2 vezes','Calor húmido ao fim do dia','Dia sem telemóvel na cama','Registar a dor e comparar com o dia 1']},
+ {id:'lombar7',t:'Lombar leve em 7 dias',z:'lombar',d:['Joelhos ao peito ao acordar','Almofada na lombar ao sentar','Caminhar 10 minutos depois do almoço','Gato e vaca, 8 vezes','Abrir as ancas, 30 segundos de cada lado','Levantar-se de hora a hora','Registar a dor e comparar com o dia 1']},
+ {id:'sono7',t:'Dormir melhor em 7 dias',z:'stress',d:['Respiração 4-6 antes de dormir','Telemóvel fora do quarto','Soltar o maxilar 3 vezes ao dia','Jantar mais cedo e caminhar 10 minutos','Deitar à mesma hora','Calor húmido nos ombros antes de deitar','Registar o sono e comparar com o dia 1']}
+];
+
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.registos=S.registos||{};S.progs=S.progs||{};
+const grava=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let dia=null,zSel=null,periodo=30,filtro='todas',vista='hoje',pedido=null;
+
+/* ---------- navegação ---------- */
+function mostra(v){
+ vista=v;['boas','hoje','evo','dicas','club'].forEach(x=>$('v-'+x).hidden=x!==v);
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
+ ({hoje:rHoje,evo:rEvo,dicas:rDicas,club:rClub}[v]||(()=>{}))();
+ window.scrollTo(0,0);
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(b.dataset.v)});
+
+/* ---------- boas-vindas ---------- */
+const q=new URLSearchParams(location.search);
+$('fBoas').addEventListener('submit',async e=>{
+ e.preventDefault();const er=$('eBoas');er.textContent='';
+ const nome=$('iNome').value.trim(),tel=$('iTel').value.replace(/[^\d+]/g,''),email=$('iEmail').value.trim();
+ if(nome.length<2)return er.textContent='Escreva o seu nome.';
+ if(!/^(\+?351)?9\d{8}$/.test(tel)&&!/^\+\d{9,15}$/.test(tel))return er.textContent='Escreva um telemóvel válido, por exemplo 912 345 678.';
+ if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return er.textContent='O email não parece válido.';
+ if(!$('iOk').checked)return er.textContent='Para continuar, aceite que guardemos o seu nome e contacto.';
+ S.perfil={nome,tel,email,desde:hoje(),club:false};grava();
+ try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc({'form-name':'app-utilizadores',nome,tel,email,consentimento:'sim',novidades:$('iNews').checked?'sim':'não',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''})})}catch(x){}
+ try{window.gtag&&gtag('event','sign_up',{method:'app'})}catch(x){}
+ arranca();
+});
+
+/* ---------- Hoje ---------- */
+function desenhaCorpo(){
+ const r=dia.z;
+ let h='<path class="sil" d="M100 8c-15 0-25 12-25 27 0 13 7 22 14 26v9c-7 4-20 9-30 13-12 5-16 15-17 30l-6 60c-1 14-4 30-8 46-2 8 1 12 6 12s8-4 9-12l9-52c1-6 4-12 6-16l3 40c-2 18-6 30-6 44 0 18 6 54 8 74 1 16 0 40-2 56-1 10 3 14 10 14h8c4 0 6-3 6-8 0-28 1-56 4-80 2-16 5-30 6-42h4c1 12 4 26 6 42 3 24 4 52 4 80 0 5 2 8 6 8h8c7 0 11-4 10-14-2-16-3-40-2-56 2-20 8-56 8-74 0-14-4-26-6-44l3-40c2 4 5 10 6 16l9 52c1 8 4 12 9 12s8-4 6-12c-4-16-7-32-8-46l-6-60c-1-15-5-25-17-30-10-4-23-9-30-13v-9c7-4 14-13 14-26 0-15-10-27-25-27z"/>';
+ h+='<path d="M100 84v150" stroke="#111" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".5"/>';
+ Z.forEach(z=>{
+  const v=r[z.id],on=v!==undefined;
+  z.p.forEach(([x,y])=>{
+   const rr=on?9+v*.9:10;
+   h+='<g class="z'+(on?' on':'')+(zSel===z.id?' sel':'')+'" data-z="'+z.id+'" role="button" tabindex="0" aria-label="'+z.n+(on?', '+v+' em 10':'')+'">'
+    +(on&&v>0?'<circle r="'+(rr+7)+'" cx="'+x+'" cy="'+y+'" fill="#c8102e" opacity=".18"/>':'')
+    +'<circle class="h" r="22" cx="'+x+'" cy="'+y+'"/><circle class="p" r="'+rr+'" cx="'+x+'" cy="'+y+'"/>'
+    +(on?'<text x="'+x+'" y="'+y+'">'+v+'</text>':'')+'</g>';
+  });
+ });
+ $('corpo').innerHTML=h;
+}
+function desenhaLista(){
+ const ids=Object.keys(dia.z);
+ $('dicaMapa').textContent=ids.length?'Ajuste a intensidade de 0 (nada) a 10 (insuportável).':'Toque nos pontos do corpo onde sente dor ou tensão.';
+ $('zl').innerHTML=ids.map(id=>'<div class="zitem'+(zSel===id?' sel':'')+'"><div class="row"><b>'+ZN[id]+'</b><output id="o-'+id+'">'+dia.z[id]+'</output></div><input type="range" min="0" max="10" step="1" value="'+dia.z[id]+'" data-z="'+id+'" aria-label="Intensidade em '+ZN[id]+'"><button type="button" class="small" data-rm="'+id+'" style="background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline">Remover</button></div>').join('');
+}
+function toggleZ(id){if(dia.z[id]===undefined){dia.z[id]=5;zSel=id}else if(zSel===id){zSel=id}else zSel=id;desenhaCorpo();desenhaLista()}
+$('corpo').addEventListener('click',e=>{const g=e.target.closest('.z');if(g)toggleZ(g.dataset.z)});
+$('corpo').addEventListener('keydown',e=>{const g=e.target.closest('.z');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleZ(g.dataset.z)}});
+$('zl').addEventListener('input',e=>{const r=e.target.closest('input[type=range]');if(!r)return;dia.z[r.dataset.z]=+r.value;$('o-'+r.dataset.z).textContent=r.value;zSel=r.dataset.z;desenhaCorpo()});
+$('zl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;delete dia.z[b.dataset.rm];zSel=null;desenhaCorpo();desenhaLista()});
+function cinco(id,campo){
+ $(id).innerHTML=[1,2,3,4,5].map(n=>'<button type="button" data-n="'+n+'" aria-pressed="'+(dia[campo]===n)+'">'+n+'</button>').join('');
+}
+$('sono').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dia.sono=+b.dataset.n;cinco('sono','sono')});
+$('stress').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dia.stress=+b.dataset.n;cinco('stress','stress')});
+function maxDia(r){const v=Object.values(r.z||{});return v.length?Math.max(...v):0}
+function sequencia(){let n=0,d=hoje();if(!S.registos[d])d=diaD(d,-1);while(S.registos[d]){n++;d=diaD(d,-1)}return n}
+function rHoje(){
+ const h=hoje(),reg=S.registos[h];
+ dia=reg?JSON.parse(JSON.stringify(reg)):{z:{},sono:null,stress:null,nota:''};zSel=null;
+ $('ola').textContent='Como está hoje, '+(S.perfil?.nome||'')+'?';
+ const sq=sequencia();$('sequencia').textContent=sq>1?sq+' dias seguidos a registar. Continue!':'';
+ $('jaReg').innerHTML=reg?'<div class="ok">✓ Já registou hoje. Pode corrigir e guardar de novo.</div>':'';
+ $('nota').value=dia.nota||'';
+ desenhaCorpo();desenhaLista();cinco('sono','sono');cinco('stress','stress');
+ $('guardar').textContent=reg?'Atualizar o dia':'Guardar o dia';
+ alerta();instalar();
+}
+$('guardar').addEventListener('click',()=>{
+ dia.nota=$('nota').value.trim();dia.t=Date.now();
+ S.registos[hoje()]=dia;grava();
+ try{window.gtag&&gtag('event','registo_dor')}catch(x){}
+ rHoje();$('jaReg').innerHTML='<div class="ok">✓ Dia guardado. Obrigado por cuidar de si.</div>';
+ $('jaReg').scrollIntoView({block:'center'});
+});
+function oferta(z){
+ const msg='Olá! Sou '+(S.perfil?.nome||'')+' e uso a app NIPON MAPA. Quero marcar a primeira sessão de avaliação (60 min, 49 €)'+(z?'. Sinto mais dor em: '+ZN[z].toLowerCase():'')+'.';
+ return '<div class="card oferta"><span class="tag">Para quem vem pela primeira vez</span><h3>Primeira sessão de avaliação</h3><p class="preco"><b>49 €</b> <s>70 €</s> · 60 minutos</p>'
+  +'<ol class="linha"><li><b>0–10 min</b>Mapa da dor e conversa: onde dói, há quanto tempo, rotina e postura.</li><li><b>10–50 min</b>Shiatsu ou massagem terapêutica focada na zona da dor.</li><li><b>50–60 min</b>Explicamos o que encontrámos e o plano que recomendamos para si.</li></ol>'
+  +'<p class="small">Uma vez por pessoa, só para novos clientes. Vagas limitadas por semana.</p><a class="btn full" href="'+wa(msg)+'">Marcar a minha avaliação</a></div>';
+}
+function alerta(){
+ const d=hoje();let altos=0;
+ for(let i=0;i<5;i++){const r=S.registos[diaD(d,-i)];if(r&&maxDia(r)>=7)altos++}
+ const top=topZona(14);
+ let h='';
+ if(altos>=3)h='<div class="card red" style="margin-top:20px"><h3>A sua dor tem estado alta</h3><p>Registou dor de 7 ou mais em '+altos+' dos últimos 5 dias. Uma avaliação pode ajudar a perceber de onde vem.</p></div>';
+ if(!S.club)h+=oferta(top);
+ $('alerta').innerHTML=h;
+}
+function topZona(n){const c={};const d=hoje();for(let i=0;i<n;i++){const r=S.registos[diaD(d,-i)];if(r)for(const[k,v]of Object.entries(r.z||{}))c[k]=(c[k]||0)+v}return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}
+
+/* ---------- Evolução ---------- */
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;periodo=+b.dataset.d;rEvo()});
+function dados(n){const d=hoje(),out=[];for(let i=n-1;i>=0;i--){const k=diaD(d,-i);out.push({k,r:S.registos[k]})}return out}
+function media(a){const v=a.filter(x=>x.r).map(x=>maxDia(x.r));return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
+function rEvo(){
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===periodo));
+ const D=dados(periodo),reg=D.filter(x=>x.r);
+ if(reg.length<2){$('evo').innerHTML='<div class="card"><h3>Ainda há poucos registos</h3><p>Registe a sua dor durante alguns dias e aqui vai ver o gráfico da evolução, as zonas que mais doem e a relação com o sono e o stress.</p><button class="btn sm" type="button" data-ir="hoje">Registar hoje</button></div>'+ferramentas();return}
+ const m7=media(dados(7)),mAnt=media(dados(14).slice(0,7));
+ const dif=(m7!==null&&mAnt!==null)?m7-mAnt:null;
+ const c={},n={};reg.forEach(x=>{for(const[k,v]of Object.entries(x.r.z||{})){c[k]=(c[k]||0)+v;n[k]=(n[k]||0)+1}});
+ const zs=Object.keys(c).sort((a,b)=>c[b]/n[b]-c[a]/n[a]);
+ const sonoBom=reg.filter(x=>x.r.sono>=4),sonoMau=reg.filter(x=>x.r.sono&&x.r.sono<=2);
+ const mb=media(sonoBom),mm=media(sonoMau);
+ let h='<div class="stats"><div><b>'+(m7===null?'–':m7.toFixed(1).replace('.',','))+'</b><span>dor média, últimos 7 dias</span></div>'
+  +'<div class="'+(dif===null?'':dif<0?'down':dif>0?'up':'')+'"><b>'+(dif===null?'–':(dif>0?'+':'')+dif.toFixed(1).replace('.',','))+'</b><span>face à semana anterior</span></div>'
+  +'<div><b>'+reg.length+'</b><span>dias registados em '+periodo+'</span></div></div>';
+ h+='<div class="card" style="background:#fff;border:1.5px solid var(--line)"><h3>Dor máxima por dia</h3><svg class="graf" id="graf" role="img" aria-label="Gráfico da dor máxima por dia"></svg></div>';
+ h+='<div class="card"><h3>Onde dói mais</h3><div class="bars">'+zs.map(k=>{const a=c[k]/n[k];return '<div class="bar"><span>'+ZN[k]+'</span><i style="width:'+(a*10)+'%"></i><em>'+a.toFixed(1).replace('.',',')+'</em></div>'}).join('')+'</div><p class="small" style="margin:12px 0 0">Média da intensidade nos dias em que registou cada zona.</p></div>';
+ if(mb!==null&&mm!==null&&Math.abs(mm-mb)>=1)h+='<div class="card dark"><h3>Sono e dor</h3><p>Nos dias em que dormiu mal, a sua dor foi em média <b style="color:#fff">'+mm.toFixed(1).replace('.',',')+'</b>; quando dormiu bem, <b style="color:#fff">'+mb.toFixed(1).replace('.',',')+'</b>. Veja as dicas de sono.</p><button class="btn sm" type="button" data-ir="dicas" data-f="stress">Dicas de sono</button></div>';
+ h+=ferramentas();
+ $('evo').innerHTML=h;
+ const svg=$('graf');const draw=()=>graf(svg,D);draw();
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+function graf(svg,D){
+ const W=svg.clientWidth||320,H=220,l=26,r=8,t=10,b=24,iw=W-l-r,ih=H-t-b;
+ const x=i=>l+(D.length===1?iw/2:i*iw/(D.length-1)),y=v=>t+ih-v*ih/10;
+ let g='';[0,5,10].forEach(v=>g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e6e1df"/><text x="'+(l-6)+'" y="'+y(v)+'" font-size="11" fill="#5b5b5b" text-anchor="end" dominant-baseline="central">'+v+'</text>');
+ let p='',seg=[];D.forEach((d,i)=>{if(d.r){seg.push([x(i),y(maxDia(d.r))])}});
+ if(seg.length)p='<polyline points="'+seg.map(s=>s.join(',')).join(' ')+'" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-linejoin="round"/>';
+ const pts=seg.map(s=>'<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+(D.length>40?2.5:4)+'" fill="#c8102e"/>').join('');
+ const step=Math.ceil(D.length/6);let lab='';D.forEach((d,i)=>{if(i%step===0||i===D.length-1)lab+='<text x="'+x(i)+'" y="'+(H-6)+'" font-size="11" fill="#5b5b5b" text-anchor="middle">'+curto(d.k)+'</text>'});
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=g+p+pts+lab;
+}
+function resumo(n){
+ const reg=dados(n).filter(x=>x.r);
+ let t='Olá! Sou '+(S.perfil?.nome||'')+' e uso a app NIPON MAPA. O meu diário dos últimos '+n+' dias:\n';
+ reg.forEach(x=>{t+='\n'+curto(x.k)+': '+(Object.entries(x.r.z).map(([k,v])=>ZN[k].toLowerCase()+' '+v).join(', ')||'sem dor')+(x.r.sono?' · sono '+x.r.sono+'/5':'')+(x.r.stress?' · stress '+x.r.stress+'/5':'')+(x.r.nota?' · "'+x.r.nota.slice(0,80)+'"':'')});
+ return t;
+}
+function ferramentas(){
+ return '<div class="card"><h3>Partilhar e guardar</h3><p>Envie o seu diário à terapeuta antes da sessão, ou guarde uma cópia para não o perder se trocar de telemóvel.</p><div class="row"><a class="btn sm" href="'+wa(resumo(14))+'">Enviar à terapeuta</a><button class="btn sm ghost" type="button" id="exp">Guardar cópia</button><label class="btn sm ghost" style="margin:0">Repor cópia<input type="file" id="imp" accept="application/json,.json" hidden></label></div></div>';
+}
+$('evo').addEventListener('click',e=>{
+ const b=e.target.closest('[data-ir]');if(b){if(b.dataset.f)filtro=b.dataset.f;mostra(b.dataset.ir);return}
+ if(e.target.id==='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='nipon-diario-'+hoje()+'.json';document.body.appendChild(a);a.click();a.remove()}
+});
+$('evo').addEventListener('change',async e=>{
+ if(e.target.id!=='imp'||!e.target.files[0])return;
+ try{const o=JSON.parse(await e.target.files[0].text());if(!o.registos)throw 0;S.registos={...S.registos,...o.registos};S.progs={...S.progs,...(o.progs||{})};grava();rEvo();folha('<h2>Cópia reposta</h2><p>Os registos foram juntados aos deste telemóvel.</p><button class="btn full" type="button" data-fecha>Fechar</button>')}
+ catch(x){folha('<h2>Não foi possível repor</h2><p>O ficheiro não parece ser uma cópia da app NIPON MAPA.</p><button class="btn full" type="button" data-fecha>Fechar</button>')}
+});
+
+/* ---------- Dicas ---------- */
+function rDicas(){
+ const top=topZona(14);
+ const dHoje=DICAS.filter(d=>d.z===top);const di=dHoje.length?dHoje[new Date().getDate()%dHoje.length]:DICAS[new Date().getDate()%DICAS.length];
+ $('dicaHoje').innerHTML='<div class="card dark"><span class="tag">Dica para hoje'+(top?' · '+ZN[top]:'')+'</span><h3 style="color:#fff">'+di.t+'</h3><p class="small" style="color:#bbb">'+di.d+'</p><ol style="margin:0;padding-left:20px;color:#ddd">'+di.s.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>';
+ const fs=[['todas','Todas'],...Z.filter(z=>DICAS.some(d=>d.z===z.id)).map(z=>[z.id,z.n]),['stress','Stress e sono'],['geral','Geral']];
+ $('fDicas').innerHTML=fs.map(([k,n])=>'<button type="button" data-f="'+k+'" aria-pressed="'+(filtro===k)+'">'+n+'</button>').join('');
+ $('dicas').innerHTML=DICAS.filter(d=>filtro==='todas'||d.z===filtro).map(d=>'<details class="dica"><summary><span><b>'+d.t+'</b><span>'+d.d+'</span></span></summary><ol>'+d.s.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>').join('');
+}
+$('fDicas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;rDicas()});
+
+/* ---------- CLUB ---------- */
+function rClub(){
+ const v=$('v-club');
+ if(!S.club){
+  v.innerHTML='<h1>NIPON CLUB</h1><div class="card dark"><h3 style="color:#fff">Um plano de tratamento com constância</h3><p>O NIPON CLUB é um acompanhamento semestral: duas sessões de 30 minutos por semana, em horários fixos, com um plano personalizado para o seu corpo.</p><ul class="lista" style="color:#ddd;margin-bottom:8px"><li><span>2 sessões por semana, sempre à mesma hora</span></li><li><span>Plano de tratamento personalizado durante 6 meses</span></li><li><span>Reavaliação do seu mapa da dor</span></li><li><span>As suas sessões e a sua evolução nesta app</span></li></ul></div>'
+  +'<a class="btn full" href="'+wa('Olá! Uso a app NIPON MAPA e gostava de saber mais sobre o NIPON CLUB.')+'">Quero saber mais</a>'+'<p class="small" style="margin:22px 0 8px">Ainda não nos conhece? Comece pela primeira sessão:</p>'+oferta(topZona(14))
+  +'<div class="card" style="margin-top:20px"><h3>Já é membro?</h3><p>Entre com o seu telemóvel e o PIN que recebeu da receção.</p><form id="fClub" novalidate><label for="cTel">Telemóvel<input type="tel" id="cTel" inputmode="tel" autocomplete="tel" value="'+esc(S.perfil?.tel||'')+'"></label><label for="cPin">PIN<input type="text" id="cPin" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><div class="erro" id="eClub" role="alert"></div><button class="btn sm" type="submit">Entrar no CLUB</button></form></div>';
+  $('fClub').addEventListener('submit',async e=>{
+   e.preventDefault();const tel=$('cTel').value.replace(/\D/g,''),pin=$('cPin').value.replace(/\D/g,''),er=$('eClub');er.textContent='';
+   if(tel.length<9)return er.textContent='Escreva o seu telemóvel.';
+   if(pin.length!==6)return er.textContent='O PIN tem 6 algarismos.';
+   const r=await pedeClub({tel,pin});
+   if(!r.ok)return er.textContent=r.erro;
+   S.club={tel,pin};S.clubCard=r.membro;S.clubEm=Date.now();grava();rClub();
+  });
+  return;
+ }
+ desenhaClub(S.clubCard,true);
+ pedeClub(S.club).then(r=>{
+  if(r.ok){S.clubCard=r.membro;S.clubEm=Date.now();grava();if(vista==='club')desenhaClub(r.membro,false)}
+  else if(r.status===401){delete S.club;delete S.clubCard;grava();if(vista==='club')rClub()}
+  else if(vista==='club')desenhaClub(S.clubCard,false,true);
+ });
+}
+async function pedeClub({tel,pin}){
+ try{const r=await fetch('/api/club',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'membro',tel,pin})});const j=await r.json();return {...j,status:r.status}}
+ catch(x){return {ok:false,status:0,erro:'Sem ligação. Tente de novo com internet.'}}
+}
+const longaD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})};
+const diaH=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('pt-PT',{weekday:'short',day:'numeric'})};
+function mediaDor(de,ate){const v=[];for(let d=de;d<=ate;d=diaD(d,1)){const r=S.registos[d];if(r)v.push(maxDia(r))}return v.length>=3?v.reduce((a,b)=>a+b,0)/v.length:null}
+function desenhaClub(m,aCarregar,offline){
+ const v=$('v-club');
+ if(!m){v.innerHTML='<h1>O seu NIPON CLUB</h1><p class="small">A carregar…</p>';return}
+ const pn=m.nome.split(' ')[0];
+ const EST={veio:['Feita','#fff','var(--red)'],faltou:['Falta','#777','#fff'],hoje:['Hoje','var(--red)','#fff'],futura:['','var(--red)','#fff'],'por-marcar':['A confirmar','#999','#fff']};
+ const sem=m.semana.map(s=>{const e=EST[s.estado]||EST.futura;return '<div style="flex:1;min-width:0;text-align:center"><div style="width:46px;height:46px;margin:0 auto 6px;border-radius:50%;border:3px solid '+e[1]+';background:'+e[2]+';display:grid;place-items:center;font-weight:700;color:'+(s.estado==='veio'?'#fff':e[1])+'">'+(s.estado==='veio'?'✓':s.estado==='faltou'?'✕':'')+'</div><b style="font-size:14px">'+diaH(s.data)+' · '+esc(s.hora)+'</b><div class="small">'+(e[0]||'Agendada')+'</div></div>'}).join('');
+ const faltouSem=m.semana.some(s=>s.estado==='faltou');
+ let msg;
+ if(faltouSem)msg='Faltou a uma sessão esta semana, e essa sessão não se recupera. Num tratamento personalizado, é a constância que traz resultados: contamos consigo na próxima.';
+ else if(m.semanasSeguidas>=2)msg=m.semanasSeguidas+' semanas seguidas sem faltar. É esta disciplina que muda o corpo. Continue!';
+ else msg='Duas sessões por semana, sempre à mesma hora. A constância é parte do tratamento.';
+ const pc=m.contrato.previstas?Math.round(m.contrato.feitas/m.contrato.previstas*100):0;
+ const prox=m.proximas[0];
+ const antes=mediaDor(diaD(m.inicio,-14),diaD(m.inicio,-1)),agora=mediaDor(diaD(hoje(),-13),hoje());
+ const f=n=>n.toFixed(1).replace('.',',');
+ let h='<h1>O seu NIPON CLUB</h1>'
+  +(offline?'<p class="small">Sem ligação: a mostrar os dados de '+new Date(S.clubEm).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.</p>':'')
+  +'<div class="card dark"><span class="tag">Plano semestral · mês '+m.mesContrato+' de 6</span><h2 style="color:#fff;margin-top:4px">'+esc(m.nome)+'</h2><p style="margin:0">'+m.horarios.map(x=>x.nomeDia+' às '+x.hora).join(' e ')+'<br>Contrato de '+curto(m.inicio)+' a '+curto(m.fim)+'</p><div class="meter" style="background:#333"><i style="width:'+pc+'%"></i></div><p class="small" style="color:#bbb;margin:0">'+m.contrato.feitas+' de '+m.contrato.previstas+' sessões do contrato feitas</p></div>'
+  +(m.diasParaFim<0?'<div class="card red"><h3>O seu contrato terminou</h3><p>Obrigado por estes 6 meses. Quer continuar o seu plano?</p><a class="btn sm" href="'+wa('Olá! Sou '+m.nome+'. O meu contrato do NIPON CLUB terminou e gostava de renovar.')+'">Falar sobre renovar</a></div>'
+   :m.diasParaFim<=30?'<div class="card red"><h3>Faltam '+m.diasParaFim+' dias para o fim do contrato</h3><p>Fale connosco para manter os seus horários fixos no próximo semestre.</p><a class="btn sm" href="'+wa('Olá! Sou '+m.nome+'. O meu contrato do NIPON CLUB acaba a '+curto(m.fim)+' e gostava de renovar.')+'">Renovar o meu plano</a></div>':'')
+  +'<h2>Esta semana</h2><div class="card" style="background:#fff;border:1.5px solid var(--line)"><div style="display:flex;gap:10px">'+(sem||'<p class="small">Sem sessões esta semana.</p>')+'</div><p style="margin:14px 0 0;font-size:15px">'+msg+'</p></div>'
+  +'<div class="stats"><div><b>'+m.mes.feitas+'/'+m.mes.previstas+'</b><span>sessões este mês</span></div><div class="'+(m.contrato.assiduidade!==null&&m.contrato.assiduidade<80?'up':'')+'"><b>'+(m.contrato.assiduidade===null?'–':m.contrato.assiduidade+'%')+'</b><span>assiduidade</span></div><div><b>'+m.semanasSeguidas+'</b><span>semanas seguidas sem faltar</span></div></div>'
+  +(antes!==null&&agora!==null?'<div class="card dark"><h3 style="color:#fff">A sua dor desde que entrou no CLUB</h3><p>Antes: <b style="color:#fff">'+f(antes)+'</b> · Agora: <b style="color:#fff">'+f(agora)+'</b>'+(agora<antes?' · menos '+f(antes-agora)+' pontos':'')+'</p><p class="small" style="color:#bbb;margin:0">Média da dor máxima no seu diário, nas 2 semanas antes de começar e nas últimas 2 semanas.</p></div>':'')
+  +'<h2>Próximas sessões</h2><div class="card">'+(m.proximas.length?m.proximas.map(x=>'<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>'+longaD(x.data).replace(/^./,c=>c.toUpperCase())+'</span><b>'+esc(x.hora)+'</b></div>').join(''):'<p class="small">Sem sessões agendadas.</p>')
+  +'<p class="small" style="margin:14px 0 10px">Sessão a que não vier perde-se, sem reposição. Se não puder mesmo vir, avise: damos o lugar a outra pessoa.</p>'
+  +(prox?'<a class="btn sm ghost" href="'+wa('Olá! Sou '+m.nome+', do NIPON CLUB. Não vou conseguir ir à sessão de '+longaD(prox.data)+' às '+prox.hora+'.')+'">Não posso ir à próxima</a>':'')+'</div>'
+  +'<div class="row" style="margin:4px 0 24px"><a class="btn sm" href="'+wa(resumo(14))+'">Enviar o meu diário à terapeuta</a><a class="btn sm ghost" href="'+wa('Olá! Sou '+m.nome+', do NIPON CLUB. Gostava de marcar a reavaliação do meu mapa da dor.')+'">Pedir reavaliação</a></div>'
+  +'<h2>Programas de 7 dias</h2><p class="small">Para fazer em casa, entre as sessões.</p>'+PROGS.map(p=>{
+   const feito=S.progs[p.id]||[];const pc2=Math.round(feito.length/p.d.length*100);
+   return '<details class="card dica" style="background:var(--mist);border:0"'+(feito.length&&pc2<100?' open':'')+'><summary><span><b>'+p.t+'</b><span>'+feito.length+' de '+p.d.length+' dias'+(pc2===100?' · concluído ✓':'')+'</span></span></summary><div class="meter"><i style="width:'+pc2+'%"></i></div><ul class="prog">'+p.d.map((d,i)=>'<li><label><input type="checkbox" data-p="'+p.id+'" data-i="'+i+'"'+(feito.includes(i)?' checked':'')+'><span><b>Dia '+(i+1)+'</b>'+d+'</span></label></li>').join('')+'</ul></details>';
+  }).join('');
+ v.innerHTML=h;
+}
+$('v-club').addEventListener('change',e=>{
+ const c=e.target.closest('input[data-p]');if(!c)return;const id=c.dataset.p,i=+c.dataset.i;
+ let a=S.progs[id]||[];a=c.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);S.progs[id]=a;grava();
+ const p=PROGS.find(x=>x.id===id),pc=Math.round(a.length/p.d.length*100),det=c.closest('details');
+ det.querySelector('.meter i').style.width=pc+'%';det.querySelector('summary span span').textContent=a.length+' de '+p.d.length+' dias'+(pc===100?' · concluído ✓':'');
+});
+
+/* ---------- Perfil ---------- */
+function folha(h){$('folhaIn').innerHTML=h;$('folha').hidden=false;const f=$('folhaIn').querySelector('button,a,input');f&&f.focus()}
+$('folha').addEventListener('click',e=>{if(e.target.id==='folha'||e.target.closest('[data-fecha]'))$('folha').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('folha').hidden=true});
+$('bPerfil').addEventListener('click',()=>{
+ const p=S.perfil;
+ folha('<h2>'+esc(p.nome)+'</h2><p class="small">'+esc(p.tel)+(p.email?' · '+esc(p.email):'')+'<br>Na app desde '+curto(p.desde)+(S.club?' · membro do NIPON CLUB':'')+'</p>'
+ +'<h3>Lembrete diário</h3><p class="small">Adicione ao calendário do telemóvel um lembrete para registar a dor todos os dias.</p><div class="row"><input type="time" id="hora" value="'+(S.hora||'21:00')+'" style="width:140px;margin:0"><button class="btn sm" type="button" id="ics">Adicionar ao calendário</button></div>'
+ +'<h3 style="margin-top:22px">Os seus dados</h3><p class="small">Os registos de dor estão guardados só neste telemóvel. O seu nome e contacto estão na NIPON; para os apagar, peça pelo WhatsApp 917 448 484.</p>'
+ +'<div class="row"><button class="btn sm ghost" type="button" id="apagar">Apagar os registos</button>'+(S.club?'<button class="btn sm ghost" type="button" id="sairClub">Sair do CLUB neste telemóvel</button>':'')+'</div>'
+ +'<button class="btn full" type="button" data-fecha style="margin-top:22px">Fechar</button>');
+});
+$('folhaIn').addEventListener('click',e=>{
+ if(e.target.id==='ics'){
+  const h=($('hora').value||'21:00').replace(':','');S.hora=$('hora').value;grava();
+  const d=hoje().replace(/-/g,'');const url=location.href.split('?')[0];
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NIPON//MAPA//PT','BEGIN:VEVENT','UID:nipon-diario-'+Date.now()+'@niponspa.pt','DTSTAMP:'+d+'T000000','DTSTART:'+d+'T'+h+'00','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Registar a dor · NIPON MAPA','DESCRIPTION:20 segundos para registar como está hoje: '+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Registar a dor','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='lembrete-nipon.ics';document.body.appendChild(a);a.click();a.remove();
+ }
+ if(e.target.id==='apagar'){folha('<h2>Apagar todos os registos?</h2><p>Os seus registos de dor e os programas deste telemóvel são apagados. Não é possível desfazer, a menos que tenha guardado uma cópia.</p><div class="row"><button class="btn" type="button" id="apagarSim">Apagar</button><button class="btn ghost" type="button" data-fecha>Cancelar</button></div>')}
+ if(e.target.id==='apagarSim'){S.registos={};S.progs={};grava();$('folha').hidden=true;mostra('hoje')}
+ if(e.target.id==='sairClub'){delete S.club;delete S.clubCard;grava();$('folha').hidden=true;mostra('club')}
+});
+
+/* ---------- instalar ---------- */
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;if(vista==='hoje')instalar()});
+function instalar(){
+ const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(st||S.semInstalar){$('instalar').innerHTML='';return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const txt=pedido?'<p><b>Instale a app</b> no seu telemóvel, para a abrir com um toque.</p><button class="btn sm" type="button" id="inst" style="background:#fff;color:var(--red);flex:none">Instalar</button>'
+  :ios?'<p><b>Instale a app:</b> toque em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.</p>'
+  :'<p><b>Instale a app:</b> no menu do browser, escolha <b>Adicionar ao ecrã principal</b>.</p>';
+ $('instalar').innerHTML='<div class="install"><img src="icons/icon-192.png" alt="">'+txt+'<button class="x" type="button" id="instX" aria-label="Fechar">×</button></div>';
+}
+$('instalar').addEventListener('click',async e=>{
+ if(e.target.id==='inst'&&pedido){pedido.prompt();await pedido.userChoice;pedido=null;instalar()}
+ if(e.target.id==='instX'){S.semInstalar=true;grava();instalar()}
+});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- arranque ---------- */
+function arranca(){
+ const tem=!!S.perfil;
+ $('tabs').hidden=!tem;$('bPerfil').hidden=!tem;
+ if(!tem){mostra('boas');return}
+ const ir=location.hash.slice(1);
+ mostra(['hoje','evo','dicas','club'].includes(ir)?ir:'hoje');
+}
+arranca();
+}
+</script>
+</body>
+</html>

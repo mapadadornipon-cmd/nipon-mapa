@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel NIPON CLUB</title>
+<meta name="claude:search" content="Painel da receção para gerir membros com contrato semestral e duas sessões fixas por semana: marcar presenças com um toque, ver alertas de faltas e contratos a acabar, criar membros e gerar PIN. Branco, preto e vermelho. Painel de assiduidade, gestão de clube.">
+<link rel="icon" href="../img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--soft:#5b5b5b;--red:#c8102e;--deep:#8e0b20;--pink:#fdeef0;--mist:#f6f3f2;--line:#e6e1df;--ok:#17663a;--okbg:#eef8f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:32px}h2{font-size:24px}h3{font-size:18px}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line);padding:8px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#fff;z-index:3}
+header img{height:40px;width:auto}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;cursor:pointer}
+nav button[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.small{font-size:14px;color:var(--soft)}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;margin-top:6px;background:#fff}
+input:focus,select:focus{border-color:var(--red);outline:none}
+.erro{color:var(--red);font-size:14px;min-height:1.2em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--mist);border-radius:16px;padding:18px;margin-bottom:14px}
+.alertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:24px}
+.alertas div{border-radius:14px;padding:14px 16px;background:var(--mist)}
+.alertas b{display:block;font:700 30px/1 "Playfair Display",serif;margin-bottom:4px}
+.alertas .red{background:var(--pink)}.alertas .red b{color:var(--red)}
+.alertas ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.dia{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dia input{width:auto;margin:0}
+.sess{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.sess .h{font:700 20px "Playfair Display",serif}
+.sess .acoes{display:flex;gap:6px}
+.estado{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.estado.veio[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.estado.faltou[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.membros{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.m{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;width:100%}
+.m:hover{border-color:var(--ink)}
+.m.inativo{opacity:.55}
+.m b{font:600 18px "Playfair Display",serif;display:block}
+.pontos{display:flex;gap:6px;margin:10px 0 6px}
+.pontos i{width:16px;height:16px;border-radius:50%;border:2px solid var(--red);display:block}
+.pontos i.veio{background:var(--red)}
+.pontos i.faltou{border-color:#999;background:repeating-linear-gradient(45deg,#ddd 0 3px,#fff 3px 6px)}
+.pontos i.por-marcar{border-style:dashed;border-color:#999}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin:4px 4px 0 0;background:var(--mist)}
+.tag.red{background:var(--pink);color:var(--deep)}
+.folha{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.folha>div{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:620px}
+.hist{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.pin{font:700 40px/1 "Playfair Display",serif;letter-spacing:6px;color:var(--red);margin:10px 0}
+.login{max-width:380px;margin:10vh auto}
+</style>
+</head>
+<body>
+<header>
+ <img src="../img/logo-horizontal.jpg" alt="NIPON MAPA" width="120" height="40">
+ <nav id="nav" hidden><button type="button" data-v="hoje">Hoje</button><button type="button" data-v="membros">Membros</button><button type="button" data-v="novo">Novo membro</button></nav>
+</header>
+<main>
+ <section id="v-login" class="login">
+  <h1>Painel NIPON CLUB</h1>
+  <p class="small">Só para a receção.</p>
+  <form id="fLogin"><label for="senha">Palavra-passe<input type="password" id="senha" autocomplete="current-password"></label><div class="erro" id="eLogin" role="alert"></div><button class="btn" type="submit">Entrar</button></form>
+ </section>
+ <section id="v-hoje" hidden>
+  <div id="alertas" class="alertas"></div>
+  <div class="dia"><button class="btn sm ghost" type="button" id="ant" aria-label="Dia anterior">←</button><input type="date" id="data"><button class="btn sm ghost" type="button" id="seg" aria-label="Dia seguinte">→</button><button class="btn sm ghost" type="button" id="hojeB">Hoje</button></div>
+  <h2 id="tDia">Sessões de hoje</h2>
+  <div id="sessoes"></div>
+  <p class="small" style="margin-top:14px">Regra do CLUB: sessão a que o membro não vem perde-se. Marque "Faltou" para ficar registado.</p>
+ </section>
+ <section id="v-membros" hidden>
+  <div class="dia"><input type="search" id="procura" placeholder="Procurar por nome ou telemóvel" style="max-width:360px;margin:0"><label class="small" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="verInativos" style="width:20px;min-height:20px;margin:0"> Mostrar inativos</label></div>
+  <div class="membros" id="lista"></div>
+ </section>
+ <section id="v-novo" hidden>
+  <h1 id="tForm">Novo membro</h1>
+  <form id="fM" style="max-width:620px">
+   <input type="hidden" id="mId">
+   <div class="grid2">
+    <label for="mNome">Nome<input type="text" id="mNome" autocomplete="off"></label>
+    <label for="mTel">Telemóvel<input type="tel" id="mTel" inputmode="tel" autocomplete="off"></label>
+   </div>
+   <label for="mIni">Início do contrato (6 meses)<input type="date" id="mIni"></label>
+   <p class="small" id="mFim"></p>
+   <div class="grid2">
+    <label for="d1">1.º horário fixo<select id="d1"></select><input type="time" id="h1" value="12:30" step="900"></label>
+    <label for="d2">2.º horário fixo<select id="d2"></select><input type="time" id="h2" value="12:30" step="900"></label>
+   </div>
+   <label for="mNotas">Notas (opcional)<textarea id="mNotas" rows="2" placeholder="Ex.: terapeuta preferida, zona a tratar"></textarea></label>
+   <div class="erro" id="eM" role="alert"></div>
+   <button class="btn" type="submit" id="bM">Criar membro e gerar PIN</button>
+  </form>
+ </section>
+</main>
+<div class="folha" id="folha" hidden><div id="fIn" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIAS=['','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const curto=s=>{const[y,m,d]=s.split('-');return d+'/'+m};
+const longa=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})};
+const soma=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+let senha='',D=null,dataDia='',vista='hoje';
+try{senha=sessionStorage.getItem('club-senha')||''}catch(e){}
+
+async function api(o){
+ const r=await fetch('/api/club',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha,...o})});
+ let j={};try{j=await r.json()}catch(e){j={ok:false,erro:'O servidor do CLUB não respondeu. Confirme que o site foi publicado a partir do GitHub.'}}
+ if(r.status===401&&o.acao!=='membro'){sair();throw new Error(j.erro)}
+ if(!j.ok)throw new Error(j.erro||'Erro.');
+ return j;
+}
+function sair(){senha='';try{sessionStorage.removeItem('club-senha')}catch(e){}$('nav').hidden=true;['hoje','membros','novo'].forEach(v=>$('v-'+v).hidden=true);$('v-login').hidden=false}
+$('fLogin').addEventListener('submit',async e=>{
+ e.preventDefault();senha=$('senha').value;$('eLogin').textContent='';
+ try{await carrega();try{sessionStorage.setItem('club-senha',senha)}catch(x){}$('v-login').hidden=true;$('nav').hidden=false;mostra('hoje')}
+ catch(x){$('eLogin').textContent=x.message}
+});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='novo')formNovo();mostra(b.dataset.v)}});
+function mostra(v){vista=v;['hoje','membros','novo'].forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='hoje')rHoje();if(v==='membros')rMembros()}
+async function carrega(){D=await api({acao:'listar',data:dataDia||undefined});dataDia=D.data;$('data').value=dataDia}
+
+/* ---- Hoje ---- */
+function rHoje(){
+ const ms=D.membros.filter(m=>m.ativo);
+ const faltas=ms.filter(m=>m.semana.some(s=>s.estado==='faltou'));
+ const fim=ms.filter(m=>m.diasParaFim<=30&&m.diasParaFim>=0).sort((a,b)=>a.diasParaFim-b.diasParaFim);
+ const porM=ms.filter(m=>m.porMarcar.length);
+ const li=(a,f)=>a.length?'<ul>'+a.slice(0,6).map(f).join('')+'</ul>':'';
+ $('alertas').innerHTML='<div><b>'+ms.length+'</b>membros ativos</div>'
+  +'<div class="'+(faltas.length?'red':'')+'"><b>'+faltas.length+'</b>com faltas esta semana'+li(faltas,m=>'<li>'+esc(m.nome)+'</li>')+'</div>'
+  +'<div class="'+(fim.length?'red':'')+'"><b>'+fim.length+'</b>contratos a acabar em 30 dias'+li(fim,m=>'<li>'+esc(m.nome)+' · '+curto(m.fim)+'</li>')+'</div>'
+  +'<div class="'+(porM.length?'red':'')+'"><b>'+porM.reduce((s,m)=>s+m.porMarcar.length,0)+'</b>sessões passadas por marcar'+li(porM,m=>'<li>'+esc(m.nome)+' · '+m.porMarcar.map(curto).join(', ')+'</li>')+'</div>';
+ $('tDia').textContent=(dataDia===D.hoje?'Hoje, ':'')+longa(dataDia);
+ const fut=dataDia>D.hoje;
+ $('sessoes').innerHTML=D.doDia.length?D.doDia.map(s=>'<div class="sess"><span class="h">'+esc(s.hora)+'</span><span><b>'+esc(s.nome)+'</b></span><span class="acoes">'+(fut?'<span class="small">Futura</span>':'<button class="estado veio" type="button" data-id="'+s.id+'" data-e="veio" aria-pressed="'+(s.estado==='veio')+'">Veio</button><button class="estado faltou" type="button" data-id="'+s.id+'" data-e="faltou" aria-pressed="'+(s.estado==='faltou')+'">Faltou</button>')+'</span></div>').join(''):'<p class="small">Nenhuma sessão do CLUB neste dia.</p>';
+}
+$('sessoes').addEventListener('click',async e=>{
+ const b=e.target.closest('.estado');if(!b)return;
+ const novo=b.getAttribute('aria-pressed')==='true'?'':b.dataset.e;
+ b.disabled=true;try{await api({acao:'presenca',id:b.dataset.id,data:dataDia,estado:novo});await carrega();rHoje()}catch(x){alertar(x.message)}b.disabled=false;
+});
+const muda=async d=>{dataDia=d;try{await carrega();rHoje()}catch(x){alertar(x.message)}};
+$('ant').addEventListener('click',()=>muda(soma(dataDia,-1)));
+$('seg').addEventListener('click',()=>muda(soma(dataDia,1)));
+$('hojeB').addEventListener('click',()=>muda(D.hoje));
+$('data').addEventListener('change',e=>{if(e.target.value)muda(e.target.value)});
+
+/* ---- Membros ---- */
+function rMembros(){
+ const q=$('procura').value.trim().toLowerCase(),inat=$('verInativos').checked;
+ const ms=D.membros.filter(m=>(inat||m.ativo)&&(!q||m.nome.toLowerCase().includes(q)||m.tel.includes(q.replace(/\D/g,'')||'§'))).sort((a,b)=>a.nome.localeCompare(b.nome));
+ $('lista').innerHTML=ms.length?ms.map(m=>'<button type="button" class="m'+(m.ativo?'':' inativo')+'" data-id="'+m.id+'"><b>'+esc(m.nome)+'</b><span class="small">'+m.horarios.map(h=>h.nomeDia+' '+h.hora).join(' · ')+'</span>'
+  +'<div class="pontos" aria-label="Sessões desta semana">'+m.semana.map(s=>'<i class="'+s.estado+'" title="'+curto(s.data)+' '+s.estado+'"></i>').join('')+'</div>'
+  +'<span class="small">Mês '+m.mesContrato+' de 6 · '+(m.contrato.assiduidade===null?'sem presenças':m.contrato.assiduidade+'% assiduidade')+'</span><br>'
+  +(m.semana.some(s=>s.estado==='faltou')?'<span class="tag red">Faltou esta semana</span>':'')+(m.diasParaFim<=30&&m.diasParaFim>=0?'<span class="tag red">Acaba a '+curto(m.fim)+'</span>':'')+(m.diasParaFim<0?'<span class="tag">Contrato terminado</span>':'')+(m.ativo?'':'<span class="tag">Inativo</span>')+'</button>').join(''):'<p class="small">Ainda não há membros. Use "Novo membro".</p>';
+}
+$('procura').addEventListener('input',rMembros);$('verInativos').addEventListener('change',rMembros);
+$('lista').addEventListener('click',e=>{const b=e.target.closest('.m');if(b)detalhe(b.dataset.id)});
+function detalhe(id){
+ const m=D.membros.find(x=>x.id===id);if(!m)return;
+ const datas=m.ultimas;
+ folha('<h2>'+esc(m.nome)+'</h2><p class="small">+'+esc(m.tel)+' · '+m.horarios.map(h=>h.nomeDia+' '+h.hora).join(' e ')+'<br>Contrato de '+curto(m.inicio)+' a '+curto(m.fim)+' · mês '+m.mesContrato+' de 6</p>'
+  +'<div class="alertas" style="margin-bottom:14px"><div><b>'+m.contrato.feitas+'</b>sessões feitas</div><div><b>'+m.contrato.faltas+'</b>faltas</div><div><b>'+(m.contrato.assiduidade??'–')+(m.contrato.assiduidade===null?'':'%')+'</b>assiduidade</div></div>'
+  +'<h3>Últimas 4 semanas</h3>'+(datas.length?datas.map(x=>'<div class="hist"><span>'+longa(x.data)+' · '+esc(x.hora)+'</span><span class="acoes" style="display:flex;gap:6px"><button class="estado veio" type="button" data-d="'+x.data+'" data-e="veio" aria-pressed="'+(x.estado==='veio')+'">Veio</button><button class="estado faltou" type="button" data-d="'+x.data+'" data-e="faltou" aria-pressed="'+(x.estado==='faltou')+'">Faltou</button></span></div>').join(''):'<p class="small">Ainda sem sessões passadas.</p>')
+  +'<p class="small" style="margin-top:8px">Toque para corrigir uma presença.</p>'
+  +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn sm" type="button" id="xEd">Editar</button><button class="btn sm ghost" type="button" id="xPin">Novo PIN</button><button class="btn sm ghost" type="button" id="xAt">'+(m.ativo?'Desativar':'Reativar')+'</button><a class="btn sm ghost" href="https://wa.me/'+esc(m.tel)+'">WhatsApp</a><button class="btn sm ghost" type="button" data-fecha>Fechar</button></div>');
+ $('fIn').dataset.id=id;
+}
+const dSem=s=>{const[y,m,d]=s.split('-').map(Number);const w=new Date(y,m-1,d).getDay();return w===0?7:w};
+$('fIn').addEventListener('click',async e=>{
+ const id=$('fIn').dataset.id,m=D.membros.find(x=>x.id===id);
+ if(e.target.closest('[data-fecha]')){$('folha').hidden=true;return}
+ const b=e.target.closest('.estado[data-d]');
+ try{
+  if(b){await api({acao:'presenca',id,data:b.dataset.d,estado:b.dataset.e});await carrega();b.closest('.hist').querySelectorAll('.estado').forEach(x=>x.setAttribute('aria-pressed',x===b));if(vista==='membros')rMembros();return}
+  if(e.target.id==='xEd'){$('folha').hidden=true;formEditar(m);mostra('novo')}
+  if(e.target.id==='xPin'){const r=await api({acao:'novoPin',id});await carrega();mostraPin(r.membro,r.pin,true)}
+  if(e.target.id==='xAt'){await api({acao:'ativo',id,ativo:!m.ativo});await carrega();$('folha').hidden=true;rMembros()}
+ }catch(x){alertar(x.message)}
+});
+
+/* ---- Novo / editar ---- */
+['d1','d2'].forEach((s,i)=>$(s).innerHTML=DIAS.slice(1).map((d,k)=>'<option value="'+(k+1)+'"'+(k+1===(i?4:2)?' selected':'')+'>'+d+'</option>').join(''));
+function fimC(s){if(!s)return'';const[y,m,d]=s.split('-').map(Number);const ult=new Date(y,m+6,0).getDate();const x=new Date(y,m-1+6,Math.min(d,ult)-1);return x.toLocaleDateString('pt-PT')}
+$('mIni').addEventListener('change',()=>$('mFim').textContent=$('mIni').value?'O contrato termina a '+fimC($('mIni').value)+'.':'');
+function formNovo(){$('tForm').textContent='Novo membro';$('bM').textContent='Criar membro e gerar PIN';['mId','mNome','mTel','mNotas'].forEach(i=>$(i).value='');$('mIni').value=D?.hoje||'';$('mIni').dispatchEvent(new Event('change'));$('eM').textContent=''}
+function formEditar(m){$('tForm').textContent='Editar '+m.nome;$('bM').textContent='Guardar';$('mId').value=m.id;$('mNome').value=m.nome;$('mTel').value=m.tel.replace(/^351/,'');$('mIni').value=m.inicio;$('mIni').dispatchEvent(new Event('change'));$('d1').value=m.horarios[0].dia;$('h1').value=m.horarios[0].hora;$('d2').value=m.horarios[1].dia;$('h2').value=m.horarios[1].hora;$('mNotas').value='';$('eM').textContent=''}
+$('fM').addEventListener('submit',async e=>{
+ e.preventDefault();$('eM').textContent='';const id=$('mId').value;
+ const o={acao:id?'editar':'criar',id:id||undefined,nome:$('mNome').value,tel:$('mTel').value,inicio:$('mIni').value,horarios:[{dia:+$('d1').value,hora:$('h1').value},{dia:+$('d2').value,hora:$('h2').value}],notas:$('mNotas').value};
+ $('bM').disabled=true;
+ try{const r=await api(o);await carrega();if(r.pin)mostraPin(r.membro,r.pin,false);else{mostra('membros')}}
+ catch(x){$('eM').textContent=x.message}
+ $('bM').disabled=false;
+});
+function mostraPin(m,pin,novo){
+ const app=location.origin+'/app/#club';
+ const msg='Olá '+m.nome.split(' ')[0]+'! Bem-vindo(a) ao NIPON CLUB.\n\nAs suas sessões: '+m.horarios.map(h=>h.nomeDia+' às '+h.hora).join(' e ')+'.\nContrato de '+curto(m.inicio)+' a '+curto(m.fim)+'.\n\nAcompanhe as suas sessões na app NIPON MAPA: '+app+'\nEntre no separador CLUB com o seu telemóvel e o PIN: '+pin+'\n\nA constância faz parte do tratamento: sessão a que não vier perde-se. Contamos consigo!';
+ folha('<h2>'+(novo?'Novo PIN de ':'Membro criado: ')+esc(m.nome)+'</h2><p>O PIN só aparece agora. Envie-o já ao membro.</p><div class="pin">'+pin+'</div><a class="btn" href="https://wa.me/'+esc(m.tel)+'?text='+encodeURIComponent(msg)+'">Enviar ao membro pelo WhatsApp</a> <button class="btn ghost" type="button" data-fecha style="margin-top:8px">Fechar</button>');
+ mostra('membros');
+}
+
+/* ---- util ---- */
+function folha(h){$('fIn').innerHTML=h;$('folha').hidden=false}
+$('folha').addEventListener('click',e=>{if(e.target.id==='folha')$('folha').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('folha').hidden=true});
+function alertar(t){folha('<h2>Atenção</h2><p>'+esc(t)+'</p><button class="btn" type="button" data-fecha>Fechar</button>')}
+if(senha){carrega().then(()=>{$('v-login').hidden=true;$('nav').hidden=false;mostra('hoje')}).catch(()=>sair())}
+}
+</script>
+</body>
+</html>

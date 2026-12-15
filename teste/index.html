@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste do mapa da dor</title>
+<meta name="claude:search" content="Questionário de 6 perguntas que mostra o perfil de dor de quem responde e recolhe nome e telemóvel com consentimento. Uma pergunta por ecrã, com barra de progresso, em branco, preto e vermelho. Quiz de captação de contactos, teste interativo, lead magnet.">
+<meta name="description" content="Responda a 6 perguntas e descubra o seu mapa da dor: onde a tensão se acumula, o que a agrava e o que pode fazer. 1 minuto.">
+<meta property="og:title" content="Qual é o seu mapa da dor? Teste de 1 minuto">
+<meta property="og:image" content="../img/simbolo.jpg">
+<link rel="icon" href="../img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--soft:#555;--red:#c8102e;--deep:#8e0b20;--mist:#f6f3f2;--line:#e6e1df}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,54px)}
+h2{font-size:clamp(26px,4.5vw,38px)}
+p{margin:0 0 1em}
+header{border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;justify-content:space-between;align-items:center}
+header img{height:44px;width:auto}
+.prog{height:4px;background:var(--mist)}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.intro img{width:100%;height:auto}
+@media(max-width:620px){.intro{grid-template-columns:1fr}.intro img{max-width:260px;margin:0 auto;order:-1}}
+.lead{font-size:18px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--red);color:#fff;border:0;font:600 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--deep)}.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.small{font-size:14px;color:var(--soft)}
+.passo{font-size:14px;color:var(--red);font-weight:600;margin-bottom:10px}
+.ops{display:grid;gap:10px;margin:20px 0 28px}
+.ops.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){.ops.duas{grid-template-columns:1fr}}
+.ops button{min-height:56px;text-align:left;padding:12px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:500 16px Montserrat,sans-serif;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center}
+.ops button::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--red)}
+.ops button[aria-pressed=true]{border-color:var(--red);background:#fdeef0}
+.ops button[aria-pressed=true]::before{background:var(--red)}
+.escala{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:20px 0 6px}
+.escala button{min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:600 15px Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
+.escala button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.legenda{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:28px}
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.nav .voltar{background:none;border:0;font:500 15px Montserrat,sans-serif;color:var(--soft);cursor:pointer;min-height:44px;padding:0}
+form{display:grid;gap:14px;margin-top:20px}
+label{font-weight:500;font-size:15px}
+input[type=text],input[type=tel],input[type=email]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px Montserrat,sans-serif;margin-top:6px;color:var(--ink);background:#fff}
+input:focus{border-color:var(--red);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.erro{color:var(--red);font-size:14px;min-height:1em}
+.res{background:var(--ink);color:#fff;border-radius:20px;padding:clamp(24px,5vw,40px);margin-bottom:24px}
+.res .tag{color:#ff8a9b;font-weight:600;font-size:14px;margin-bottom:8px}
+.res p{color:#ddd}
+.res ul{margin:0;padding-left:20px;color:#ddd}.res li{margin-bottom:8px}
+.res h2{color:#fff}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.zonas span{background:var(--red);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+.aviso{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="../"><img src="../img/logo-horizontal.jpg" alt="NIPON MAPA" width="132" height="44"></a><span class="small">Teste de 1 minuto</span></header>
+<div class="prog"><i id="barra"></i></div>
+<main id="app">
+ <section id="s-intro" class="intro">
+  <div>
+   <h1>Qual é o seu mapa da dor?</h1>
+   <p class="lead">Responda a 6 perguntas rápidas e descubra onde a tensão se acumula no seu corpo, o que a está a agravar e o que pode fazer já hoje.</p>
+   <button class="btn" id="comecar" type="button">Começar o teste</button>
+   <p class="small" style="margin-top:14px">Grátis · 1 minuto · por terapeutas com mais de 20 anos de experiência</p>
+  </div>
+  <img src="../img/simbolo.jpg" alt="Costas com pontos de dor marcados a vermelho" width="1000" height="989">
+ </section>
+ <section id="s-q" hidden></section>
+ <section id="s-form" hidden>
+  <div class="passo">Último passo</div>
+  <h2>O seu mapa está pronto</h2>
+  <p class="lead">Diga-nos para quem é, e mostramos já o resultado. Uma terapeuta pode depois enviar-lhe pelo WhatsApp conselhos para o seu caso.</p>
+  <form id="f" novalidate>
+   <label for="nome">Nome<input type="text" id="nome" autocomplete="given-name" required></label>
+   <label for="tel">Telemóvel<input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="9xx xxx xxx" required></label>
+   <label for="email">Email (opcional)<input type="email" id="email" autocomplete="email"></label>
+   <label class="check"><input type="checkbox" id="ok"> Aceito que a NIPON · Terapias Japonesas guarde estes dados e as minhas respostas para me contactar sobre o meu caso. Posso pedir a eliminação a qualquer momento pelo 917 448 484.</label>
+   <label class="check"><input type="checkbox" id="news"> Quero receber dicas e novidades da NIPON (opcional).</label>
+   <div class="erro" id="erro" role="alert"></div>
+   <div class="nav"><button class="voltar" type="button" id="voltarF">← Voltar</button><button class="btn" type="submit" id="ver">Ver o meu mapa</button></div>
+  </form>
+ </section>
+ <section id="s-res" hidden></section>
+</main>
+
+<form name="teste-mapa-da-dor" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="tel"><input name="email"><input name="news"><input name="perfil"><input name="zonas"><input name="tempo"><input name="nivel"><input name="quando"><input name="tentou"><input name="objetivo"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="utm_content"><input name="pagina"></form>
+<script>
+{
+const NUM='351917448484';
+const Q=[
+ {id:'zona',t:'Onde sente mais dor ou tensão?',sub:'Pode escolher várias.',multi:true,duas:true,o:['Pescoço','Ombros','Costas (zona alta)','Lombar','Cabeça e maxilar','Ancas','Joelhos','Pés']},
+ {id:'tempo',t:'Há quanto tempo sente isto?',o:['Menos de 1 mês','1 a 6 meses','6 meses a 2 anos','Mais de 2 anos']},
+ {id:'nivel',t:'De 0 a 10, quanto incomoda num dia normal?',escala:true},
+ {id:'quando',t:'Quando é que piora?',o:['Depois de muitas horas sentado(a) ou ao computador','De manhã, ao acordar','Em dias de stress ou cansaço','Depois de esforço físico ou desporto','Está sempre lá']},
+ {id:'tentou',t:'O que já tentou para aliviar?',sub:'Pode escolher várias.',multi:true,o:['Medicação','Fisioterapia','Massagens','Exercício ou alongamentos','Ainda nada']},
+ {id:'obj',t:'O que mais gostava de conseguir?',o:['Dormir melhor','Trabalhar sem dor','Voltar a fazer exercício','Sentir-me menos tenso(a)','Perceber de onde vem a dor']}
+];
+const P={
+ ecra:{n:'Tensão de ecrã',d:'A tensão acumula-se no pescoço e nos ombros de quem passa muitas horas sentado, com a cabeça à frente do corpo. No Japão tem nome: katakori.',c:['A cada 45 minutos, levante-se e rode os ombros para trás 10 vezes.','Suba o ecrã até à altura dos olhos: cada centímetro que a cabeça avança pesa mais no pescoço.','Calor húmido no pescoço ao fim do dia ajuda os músculos a soltar.']},
+ lombar:{n:'Lombar sobrecarregada',d:'A zona lombar está a compensar: horas sentado, pouca mobilidade nas ancas ou esforço mal distribuído fazem-na trabalhar a dobrar.',c:['Ao sentar, apoie os dois pés no chão e as costas no encosto.','Caminhe 10 minutos depois das refeições: mexe as ancas e alivia a lombar.','Evite ficar mais de uma hora na mesma posição, sentado ou de pé.']},
+ stress:{n:'Tensão de stress',d:'O corpo guarda o stress em forma de tensão: maxilar apertado, ombros encolhidos, cabeça pesada e um sono que não descansa.',c:['Três vezes ao dia, solte o maxilar e deixe os ombros cair: repare quanto estavam presos.','Respire 4 segundos a inspirar e 6 a expirar, durante 2 minutos, antes de dormir.','Afaste o telemóvel 30 minutos antes de deitar.']},
+ cronica:{n:'Dor persistente',d:'Uma dor que dura há muito tempo cria padrões: o corpo habitua-se a compensar, e a tensão volta mesmo depois de aliviar.',c:['Registe durante uma semana quando a dor aparece: o padrão costuma revelar a origem.','Movimento suave todos os dias ajuda mais do que esforço intenso de vez em quando.','Uma avaliação que olhe para o corpo inteiro pode encontrar o que está na origem.']}
+};
+const enc=o=>Object.entries(o).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v??'')).join('&');
+const R={};let i=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search);
+const origem={utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||''};
+function ver(id){['s-intro','s-q','s-form','s-res'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function prog(n){$('barra').style.width=(n*100)+'%'}
+function track(ev,p){try{window.gtag&&gtag('event',ev,p||{});window.fbq&&fbq('track',ev==='generate_lead'?'Lead':'ViewContent')}catch(e){}}
+function pergunta(){
+ const x=Q[i],v=R[x.id];prog(i/(Q.length+1));
+ let h='<div class="passo">Pergunta '+(i+1)+' de '+Q.length+'</div><h2>'+x.t+'</h2>'+(x.sub?'<p class="small">'+x.sub+'</p>':'');
+ if(x.escala){
+  h+='<div class="escala">'+[...Array(11).keys()].map(n=>'<button type="button" data-v="'+n+'" aria-pressed="'+(v===n)+'">'+n+'</button>').join('')+'</div><div class="legenda"><span>Nada</span><span>Insuportável</span></div>';
+ }else{
+  h+='<div class="ops'+(x.duas?' duas':'')+'">'+x.o.map(o=>{const on=x.multi?(v||[]).includes(o):v===o;return '<button type="button" data-v="'+esc(o)+'" aria-pressed="'+on+'">'+esc(o)+'</button>'}).join('')+'</div>';
+ }
+ h+='<div class="nav"><button class="voltar" type="button" id="voltar">← Voltar</button><button class="btn" type="button" id="seguinte"'+(pronto()?'':' disabled')+'>'+(i===Q.length-1?'Ver resultado':'Seguinte')+'</button></div>';
+ $('s-q').innerHTML=h;ver('s-q');
+}
+function pronto(){const v=R[Q[i].id];return Q[i].multi?(v&&v.length):v!==undefined}
+$('s-q').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const x=Q[i];
+ if(b.id==='voltar'){if(i===0)ver('s-intro');else{i--;pergunta()}return}
+ if(b.id==='seguinte'){if(!pronto())return;if(i<Q.length-1){i++;pergunta()}else{prog(Q.length/(Q.length+1));ver('s-form');$('nome').focus()}return}
+ if(b.dataset.v===undefined)return;
+ if(x.escala){R[x.id]=+b.dataset.v;pergunta();return}
+ const val=b.dataset.v;
+ if(x.multi){let a=R[x.id]||[];if(val==='Ainda nada')a=a.includes(val)?[]:[val];else{a=a.filter(z=>z!=='Ainda nada');a=a.includes(val)?a.filter(z=>z!==val):[...a,val]}R[x.id]=a;pergunta()}
+ else{R[x.id]=val;pergunta();setTimeout(()=>{if(i<Q.length-1){i++;pergunta()}},180)}
+});
+$('comecar').addEventListener('click',()=>{i=0;pergunta();track('quiz_start')});
+$('voltarF').addEventListener('click',()=>{i=Q.length-1;pergunta()});
+function perfil(){
+ const z=R.zona||[];
+ if(['Mais de 2 anos','6 meses a 2 anos'].includes(R.tempo)&&R.nivel>=6)return 'cronica';
+ if(R.quando==='Em dias de stress ou cansaço'||z.includes('Cabeça e maxilar')||R.obj==='Sentir-me menos tenso(a)'||R.obj==='Dormir melhor')return z.includes('Lombar')&&!z.includes('Pescoço')?'lombar':'stress';
+ if(z.includes('Lombar')||z.includes('Ancas'))return(z.includes('Pescoço')||z.includes('Ombros'))&&R.quando&&R.quando.startsWith('Depois de muitas')?'ecra':'lombar';
+ if(z.includes('Pescoço')||z.includes('Ombros')||z.includes('Costas (zona alta)'))return 'ecra';
+ return 'cronica';
+}
+function resumo(){return Q.map(x=>x.t+' '+(Array.isArray(R[x.id])?R[x.id].join(', '):R[x.id])).join(' | ')}
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const nome=$('nome').value.trim(),tel=$('tel').value.replace(/[^\d+]/g,''),email=$('email').value.trim();
+ const err=$('erro');err.textContent='';
+ if(nome.length<2)return err.textContent='Escreva o seu nome.';
+ if(!/^(\+?351)?9\d{8}$/.test(tel)&&!/^\+\d{9,15}$/.test(tel))return err.textContent='Escreva um telemóvel válido, por exemplo 912 345 678.';
+ if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err.textContent='O email não parece válido.';
+ if(!$('ok').checked)return err.textContent='Para ver o resultado, aceite que guardemos os dados para o contactar.';
+ const pf=perfil();
+ const dados={nome,tel,email,news:$('news').checked,perfil:P[pf].n,zonas:(R.zona||[]).join(', '),tempo:R.tempo,nivel:R.nivel,quando:R.quando,tentou:(R.tentou||[]).join(', '),objetivo:R.obj,...origem,pagina:location.href.split('?')[0]};
+ $('ver').disabled=true;$('ver').textContent='A preparar…';
+ try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc({'form-name':'teste-mapa-da-dor',...dados,news:dados.news?'sim':'não'})})}catch(x){}
+ track('generate_lead',{perfil:P[pf].n});
+ resultado(pf,nome);
+});
+function resultado(pf,nome){
+ prog(1);const p=P[pf];
+ const msg='Olá! Sou '+nome+' e fiz o teste do mapa da dor. O meu perfil é "'+p.n+'" ('+(R.zona||[]).join(', ').toLowerCase()+', '+R.nivel+'/10, '+String(R.tempo).toLowerCase()+'). Gostava de marcar o meu NIPON MAPA.';
+ $('s-res').innerHTML='<div class="res"><div class="tag">O seu perfil</div><h2>'+esc(p.n)+'</h2><div class="zonas">'+(R.zona||[]).map(z=>'<span>'+esc(z)+' · '+R.nivel+'/10</span>').join('')+'</div><p>'+p.d+'</p><p style="color:#fff;font-weight:600;margin-top:20px">O que pode fazer já hoje:</p><ul>'+p.c.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>'
+ +'<h2>Quer o seu mapa completo?</h2><p class="lead">No NIPON MAPA, uma terapeuta marca no mapa do corpo cada ponto de tensão, procura a origem e trata-a com terapias japonesas. Em 60 minutos sai a saber o que o seu corpo precisa.</p>'
+ +'<div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn" id="wa" href="https://wa.me/'+NUM+'?text='+encodeURIComponent(msg)+'">Marcar pelo WhatsApp</a><a class="btn ghost" href="../">Conhecer o NIPON MAPA</a></div>'
+ +'<p class="aviso">Este teste é educativo e não é um diagnóstico. Se a dor for intensa, súbita, ou vier com febre, dormência ou perda de força, procure um médico.</p>';
+ ver('s-res');
+ $('wa').addEventListener('click',()=>track('contact_whatsapp',{perfil:p.n}));
+}
+}
+</script>
+</body>
+</html>
