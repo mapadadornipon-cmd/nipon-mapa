@@ -71,6 +71,13 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero figure{margin:0 auto}.duo .tel{width:min(240px,64vw)}}
 figure{margin:0}
 .steps{background:var(--ink);color:#fff}
+.sigla{display:flex;gap:clamp(10px,3vw,28px);margin:0 0 8px;font:700 clamp(64px,12vw,140px)/1 "Playfair Display",Georgia,serif;letter-spacing:.02em}
+.sigla span{color:var(--red)}
+.steps .intro{font-size:19px;max-width:720px}
+.grid4 .letra{display:block;font:700 64px/1 "Playfair Display",Georgia,serif;color:var(--red);margin-bottom:12px}
+.grid4 h3 em{font-style:normal;color:var(--red)}
+.lema{margin-top:32px;font:600 13px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff!important}
+
 .steps p{color:#cfcfcf}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:40px;background:#333}
 .grid4>div{background:var(--ink);padding:28px 24px}
@@ -178,14 +185,16 @@ footer .aviso{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;font-s
 </div></section>
 
 <section class="band steps" id="metodo"><div class="w">
- <h2>A dor tem um mapa. O cuidado tem um método.</h2>
- <p>A dor raramente aparece por acaso. Tem um sítio, um padrão e uma história. É isso que o NIPON MAPA lê, antes de qualquer tratamento.</p>
+ <p class="sigla" aria-hidden="true"><span>M</span><span>A</span><span>P</span><span>A</span></p>
+ <h2>O que é o NIPON MAPA?</h2>
+ <p class="intro">É o nosso método para tratar a dor. O nome diz-lhe o caminho: cada letra é uma etapa, sempre pela mesma ordem. Antes de qualquer tratamento, lemos o seu corpo. A dor raramente aparece por acaso: tem um sítio, um padrão e uma história.</p>
  <div class="grid4">
-  <div><b>Passo 1</b><h3>Mapear</h3><p>Marcamos no mapa do corpo onde dói, quando dói e com que intensidade.</p></div>
-  <div><b>Passo 2</b><h3>Analisar</h3><p>Observamos postura, tensões e mobilidade para perceber o padrão por trás da dor.</p></div>
-  <div><b>Passo 3</b><h3>Personalizar</h3><p>Escolhemos as terapias e o ritmo certos para si. Não há protocolo igual para duas pessoas.</p></div>
-  <div><b>Passo 4</b><h3>Acompanhar</h3><p>Na 3.ª sessão fazemos um novo mapa e comparamos com o primeiro, para ver a evolução.</p></div>
+  <div><span class="letra">M</span><h3><em>M</em>apear</h3><p>Marcamos no mapa do corpo onde dói, quando dói e com que intensidade, de 0 a 10. É o ponto de partida de tudo.</p></div>
+  <div><span class="letra">A</span><h3><em>A</em>nalisar</h3><p>Observamos a postura, as tensões e a mobilidade, e falamos da sua rotina, do sono e do stress, para perceber o padrão por trás da dor.</p></div>
+  <div><span class="letra">P</span><h3><em>P</em>ersonalizar</h3><p>Escolhemos as terapias japonesas e o ritmo certos para si. Não há protocolo igual para duas pessoas.</p></div>
+  <div><span class="letra">A</span><h3><em>A</em>companhar</h3><p>Voltamos a fazer o mapa e comparamos com o primeiro, para ver a dor a descer. Entre sessões, a app ajuda-o a registar como se sente.</p></div>
  </div>
+ <p class="lema">Mapear · Analisar · Personalizar · Acompanhar</p>
 </div></section>
 
 <section class="band dor" id="onde-doi"><div class="w">
