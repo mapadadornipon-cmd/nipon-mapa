@@ -97,7 +97,10 @@ input:focus{border-color:var(--red);outline:none}
 </main>
 
 <form name="teste-mapa-da-dor" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="tel"><input name="email"><input name="news"><input name="perfil"><input name="zonas"><input name="tempo"><input name="nivel"><input name="quando"><input name="tentou"><input name="objetivo"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="utm_content"><input name="pagina"></form>
+<script src="/config.js"></script>
 <script>
+function envia(d){const b=Object.entries(d).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v??'')).join('&'),h={'Content-Type':'application/x-www-form-urlencoded'};return window.NIPON_SHEETS?fetch(window.NIPON_SHEETS,{method:'POST',mode:'no-cors',headers:h,body:b}):fetch('/',{method:'POST',headers:h,body:b})}
+
 {
 const NUM='351917448484';
 const Q=[
@@ -167,7 +170,7 @@ $('f').addEventListener('submit',async e=>{
  const pf=perfil();
  const dados={nome,tel,email,news:$('news').checked,perfil:P[pf].n,zonas:(R.zona||[]).join(', '),tempo:R.tempo,nivel:R.nivel,quando:R.quando,tentou:(R.tentou||[]).join(', '),objetivo:R.obj,...origem,pagina:location.href.split('?')[0]};
  $('ver').disabled=true;$('ver').textContent='A preparar…';
- try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc({'form-name':'teste-mapa-da-dor',...dados,news:dados.news?'sim':'não'})})}catch(x){}
+ try{await envia({'form-name':'teste-mapa-da-dor',...dados,news:dados.news?'sim':'não'})}catch(x){}
  track('generate_lead',{perfil:P[pf].n});
  resultado(pf,nome);
 });

@@ -217,7 +217,10 @@ details.dica li{margin-bottom:6px}
 <div id="folha" class="folha" hidden><div id="folhaIn" role="dialog" aria-modal="true"></div></div>
 
 <form name="app-utilizadores" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="tel"><input name="email"><input name="novidades"><input name="consentimento"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"></form>
+<script src="/config.js"></script>
 <script>
+function envia(d){const b=Object.entries(d).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v??'')).join('&'),h={'Content-Type':'application/x-www-form-urlencoded'};return window.NIPON_SHEETS?fetch(window.NIPON_SHEETS,{method:'POST',mode:'no-cors',headers:h,body:b}):fetch('/',{method:'POST',headers:h,body:b})}
+
 {
 const NUM='351917448484', KEY='nipon-app-v1';
 const enc=o=>Object.entries(o).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v??'')).join('&');
@@ -291,7 +294,7 @@ $('fBoas').addEventListener('submit',async e=>{
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return er.textContent='O email não parece válido.';
  if(!$('iOk').checked)return er.textContent='Para continuar, aceite que guardemos o seu nome e contacto.';
  S.perfil={nome,tel,email,desde:hoje(),club:false};grava();
- try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:enc({'form-name':'app-utilizadores',nome,tel,email,consentimento:'sim',novidades:$('iNews').checked?'sim':'não',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''})})}catch(x){}
+ try{await envia({'form-name':'app-utilizadores',nome,tel,email,consentimento:'sim',novidades:$('iNews').checked?'sim':'não',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''})}catch(x){}
  try{window.gtag&&gtag('event','sign_up',{method:'app'})}catch(x){}
  arranca();
 });

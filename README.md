@@ -16,3 +16,13 @@ Site, app e NIPON CLUB da NIPON · Terapias Japonesas (Telheiras, Lisboa).
 4. Em **Forms**, ative as notificações por email para `teste-mapa-da-dor` e `app-utilizadores`.
 
 A receção entra em `/club-admin/` com a palavra-passe. Os membros entram na app, separador CLUB, com o telemóvel e o PIN que a receção lhes dá.
+
+## Contactos no Google Sheets
+
+Os contactos do teste e da app vão para a folha "NIPON MAPA · Contactos" (abas Teste e App), através de um Apps Script:
+
+1. Na folha: **Extensões › Apps Script**. Apague o que lá estiver e cole o conteúdo de `google-sheets/Codigo.gs`. Grave.
+2. **Implementar › Nova implementação › Aplicação Web**. Executar como: **Eu**. Quem tem acesso: **Qualquer pessoa**. Autorize.
+3. Copie o URL da aplicação Web (termina em `/exec`) para `window.NIPON_SHEETS` em `config.js`.
+
+Com `NIPON_SHEETS` vazio, os contactos vão para o Netlify Forms.
