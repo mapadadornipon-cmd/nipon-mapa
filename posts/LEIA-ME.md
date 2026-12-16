@@ -1,5 +1,8 @@
 # Posts NIPON MAPA
 
+Antes de preparar posts, ler posts/PROMPT-MESTRE.md.
+
+
 Cada semana tem um ficheiro `semana-AAAA-MM-DD.json` (a data da quarta-feira em que começa) e uma pasta com as imagens (1080 × 1350, JPEG).
 
 Cada post tem `estado`:
