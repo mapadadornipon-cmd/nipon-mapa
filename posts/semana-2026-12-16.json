@@ -8,11 +8,12 @@
     "titulo": "A dor tem um mapa.",
     "texto": "Antes de tratar, é preciso ler o corpo.",
     "legenda": "A dor raramente aparece por acaso. Tem um sítio, um padrão e uma história.\n\nÉ isso que o método NIPON MAPA lê:\nM de Mapear · A de Analisar · P de Personalizar · A de Acompanhar.\n\nNesta página partilhamos o que 22 anos de terapias japonesas nos ensinaram sobre a dor do dia a dia.\n\nSiga para aprender a escutar o seu corpo.\n\n#mapadador #terapiasjaponesas #dor #bemestar #lisboa",
-    "estado": "publicado",
+    "estado": "a_apagar",
     "imagem": "posts/2026-12-16/2026-12-16-1230.jpg",
     "fb_post_id": "1504715996062184_122104699137577795",
     "fb": "agendado",
-    "ig_media_id": "18225973867343807"
+    "ig_media_id": "18225973867343807",
+    "nota": "Repetia o post MAPA de 15/12; apagar no Instagram à mão (a API não deixa)."
   },
   {
     "id": "2026-12-16-1900",
@@ -239,10 +240,12 @@
     "titulo": "Ashi Tsubo: os pés também contam.",
     "texto": "足ツボ · ashi (pé) + tsubo (ponto)",
     "legenda": "Ashi Tsubo (足ツボ) é a terapia japonesa dos pontos dos pés.\n\nPassamos o dia em cima deles e quase nunca lhes damos atenção. Uma sessão de Ashi Tsubo trabalha os pontos dos pés com pressão firme, para relaxar o corpo todo.\n\nOs seus pés estão cansados ao fim do dia?\n\n#ashitsubo #pes #terapiasjaponesas #relaxar #mapadador",
-    "estado": "aprovado",
+    "estado": "publicado",
     "imagem": "posts/2026-12-16/2026-12-22-1230.jpg",
     "fb_post_id": "1504715996062184_122104708029577795",
-    "fb": "agendado"
+    "fb": "agendado",
+    "ig_media_id": "18390062812238549",
+    "nota": "Publicado mais cedo, a 16/12 ~13h, no lugar do post repetido. O espaço de 22/12 12:30 precisa de novo post aprovado."
   },
   {
     "id": "2026-12-22-1900",
