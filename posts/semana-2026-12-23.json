@@ -1,0 +1,541 @@
+[
+  {
+    "id": "2026-12-23-0830",
+    "data": "2026-12-23",
+    "hora": "08:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "O casaco de inverno pesa mais do que parece."
+      },
+      {
+        "h": "E pendura-se todo nos ombros.",
+        "z": [
+          "ombros"
+        ]
+      },
+      {
+        "s": "Somado à mala",
+        "h": "o dia inteiro.",
+        "z": [
+          "ombros",
+          "pescoco"
+        ]
+      },
+      {
+        "h": "Ao chegar, tire-o logo e rode os ombros para trás.",
+        "x": "Envie a quem anda sempre de casaco e mala."
+      }
+    ],
+    "legenda": "O casaco de inverno, a mala, o saco do almoço: tudo pendurado nos ombros desde manhã.\n\nAo chegar ao trabalho, tire o casaco logo e rode os ombros para trás, devagar, 5 vezes.\n\nEnvie a quem anda sempre carregado.\n\n#ombros #inverno #pescoço #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-23-0830.mp4"
+  },
+  {
+    "id": "2026-12-23-1230",
+    "data": "2026-12-23",
+    "hora": "12:30",
+    "modelo": "mito",
+    "fundo": "branco",
+    "titulo": "O frio dá dores nas costas.",
+    "resposta": "Em parte",
+    "texto": "O frio não é a causa. Mas faz-nos encolher os ombros e contrair os músculos durante horas.",
+    "legenda": "Mito ou verdade? 🤔\n\nO frio não é, por si, a causa da dor. Mas com frio encolhemos os ombros e contraímos os músculos durante horas, muitas vezes sem dar por isso. E isso pesa ao fim do dia.\n\nHoje, repare de vez em quando: os ombros estão encolhidos?\n\n#mitoouverdade #frio #costas #ombros #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-23-1230.jpg"
+  },
+  {
+    "id": "2026-12-23-1900",
+    "data": "2026-12-23",
+    "hora": "19:00",
+    "modelo": "passos",
+    "fundo": "preto",
+    "zonas": [
+      "pescoco"
+    ],
+    "sobre": "20 segundos",
+    "titulo": "Uma pausa para o pescoço",
+    "itens": [
+      "Sentado direito, olhe em frente.",
+      "Recue o queixo, como quem faz papada.",
+      "Segure 3 segundos e solte.",
+      "Repita 5 vezes, sem forçar."
+    ],
+    "legenda": "20 segundos, sem sair da cadeira.\n\nUm gesto simples para o pescoço depois de um dia a olhar para o ecrã. Devagar e sem forçar.\n\nSe sentir dor ou tonturas, pare.\n\nGuarde para fazer amanhã a meio da manhã.\n\n#pescoço #pausaativa #trabalhoaocomputador #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-23-1900.jpg"
+  },
+  {
+    "id": "2026-12-23-2130",
+    "data": "2026-12-23",
+    "hora": "21:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "Telemóvel na cama, antes de dormir?"
+      },
+      {
+        "h": "A cabeça inclina-se para a frente.",
+        "z": [
+          "pescoco"
+        ]
+      },
+      {
+        "s": "Quanto mais inclina",
+        "h": "mais o pescoço trabalha para a segurar.",
+        "z": [
+          "pescoco",
+          "ombros"
+        ]
+      },
+      {
+        "h": "Hoje, experimente: ecrã à altura dos olhos.",
+        "x": "Ou melhor ainda: pouse-o 15 minutos antes de dormir."
+      }
+    ],
+    "legenda": "Deitado, de cabeça dobrada sobre o telemóvel. O pescoço continua a trabalhar mesmo na cama.\n\nHoje, experimente segurar o ecrã à altura dos olhos. Ou pousá-lo 15 minutos antes de dormir.\n\nQuem é que precisa de ver isto? Envie.\n\n#pescoço #telemovel #dormir #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-23-2130.mp4"
+  },
+  {
+    "id": "2026-12-24-1230",
+    "data": "2026-12-24",
+    "hora": "12:30",
+    "modelo": "capa",
+    "fundo": "preto",
+    "zonas": [
+      "ombros"
+    ],
+    "sobre": "24 de dezembro",
+    "titulo": "Hoje, deixe os ombros descer.",
+    "texto": "Boas festas, da equipa NIPON em Telheiras.",
+    "legenda": "Hoje não há conselhos nem exercícios.\n\nSó um desejo: que encontre um momento para respirar fundo e deixar os ombros descer.\n\nBoas festas, da equipa NIPON em Telheiras. 🎄\n\n#boasfestas #natal #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-24-1230.jpg"
+  },
+  {
+    "id": "2026-12-25-1230",
+    "data": "2026-12-25",
+    "hora": "12:30",
+    "modelo": "capa",
+    "fundo": "branco",
+    "sobre": "25 de dezembro",
+    "titulo": "Feliz Natal.",
+    "texto": "Hoje o corpo também está de folga. Descanse sem pressa.",
+    "legenda": "Feliz Natal. 🎄\n\nHoje o corpo também está de folga. Descanse sem pressa e aproveite quem está à mesa consigo.\n\n#feliznatal #natal #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-25-1230.jpg"
+  },
+  {
+    "id": "2026-12-26-0830",
+    "data": "2026-12-26",
+    "hora": "08:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "26 de dezembro."
+      },
+      {
+        "s": "Ontem",
+        "h": "almoço, lanche, jantar. Sempre sentado."
+      },
+      {
+        "s": "Hoje",
+        "h": "o sofá ganhou outra vez.",
+        "z": [
+          "lombar"
+        ]
+      },
+      {
+        "h": "O corpo não se queixa. Só vai tomando notas.",
+        "z": [
+          "pescoco",
+          "lombar"
+        ]
+      },
+      {
+        "h": "Levante-se e dê uma volta ao quarteirão.",
+        "x": "Envie a quem ainda está no sofá."
+      }
+    ],
+    "legenda": "Dois dias à mesa e no sofá. O corpo não reclama, mas vai tomando notas.\n\nHoje, uma volta ao quarteirão já conta. Em Telheiras não faltam ruas para isso.\n\nEnvie a quem ainda não saiu do sofá. 😄\n\n#ocorponaomente #lombar #natal #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-26-0830.mp4"
+  },
+  {
+    "id": "2026-12-26-1230",
+    "data": "2026-12-26",
+    "hora": "12:30",
+    "modelo": "capa",
+    "fundo": "branco",
+    "sobre": "Cultura japonesa",
+    "titulo": "Shinrin-yoku: passear entre árvores, sem pressa.",
+    "texto": "森林浴 · banho de floresta. A Quinta das Conchas fica aqui perto.",
+    "legenda": "Shinrin-yoku (森林浴) quer dizer \"banho de floresta\". No Japão, é o hábito de passear entre árvores, devagar, sem telemóvel e sem destino.\n\nNão é desporto. É abrandar.\n\nA Quinta das Conchas fica aqui perto. Que tal este fim de semana?\n\n#shinrinyoku #culturajaponesa #quintadasconchas #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-26-1230.jpg"
+  },
+  {
+    "id": "2026-12-26-1900",
+    "data": "2026-12-26",
+    "hora": "19:00",
+    "modelo": "capa",
+    "fundo": "preto",
+    "zonas": [
+      "lombar"
+    ],
+    "sobre": "O Corpo Não Mente",
+    "titulo": "A cadeira desdobrável do jantar de família lembra-se de si.",
+    "texto": "As costas também guardam as festas.",
+    "legenda": "O jantar de família acabou. A cadeira desdobrável não se esqueceu de si.\n\nAs costas também guardam as festas. Reconhece-se? 😄\n\nEnvie a quem ficou com o pior lugar da mesa.\n\n#ocorponaomente #natal #lombar #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-26-1900.jpg"
+  },
+  {
+    "id": "2026-12-26-2130",
+    "data": "2026-12-26",
+    "hora": "21:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "Olhe-se ao espelho."
+      },
+      {
+        "h": "Um ombro está mais alto do que o outro?",
+        "z": [
+          "ombros"
+        ]
+      },
+      {
+        "s": "Acontece a muita gente",
+        "h": "pelo lado da mala, do rato ou da criança ao colo."
+      },
+      {
+        "h": "Não é motivo para alarme. É uma pista.",
+        "x": "Reparou? Conte nos comentários: esquerdo ou direito?"
+      }
+    ],
+    "legenda": "Muitas pessoas têm um ombro um pouco mais alto do que o outro. Muitas vezes é o lado da mala, do rato ou da criança ao colo.\n\nNão é motivo para alarme. É uma pista sobre como usa o corpo no dia a dia.\n\nReparou no seu? Esquerdo ou direito? 👇\n\n#ombros #postura #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-26-2130.mp4"
+  },
+  {
+    "id": "2026-12-27-0830",
+    "data": "2026-12-27",
+    "hora": "08:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "Domingo de manhã."
+      },
+      {
+        "h": "Antes do café, um minuto para o corpo."
+      },
+      {
+        "s": "1",
+        "h": "Rode os ombros para trás, 5 vezes.",
+        "z": [
+          "ombros"
+        ]
+      },
+      {
+        "s": "2",
+        "h": "Incline a cabeça para cada lado, devagar.",
+        "z": [
+          "pescoco"
+        ]
+      },
+      {
+        "s": "3",
+        "h": "Espreguice-se, sem pressa."
+      },
+      {
+        "h": "Pronto. Agora sim, o café.",
+        "x": "Guarde para o próximo domingo."
+      }
+    ],
+    "legenda": "Um minuto para o corpo antes do café de domingo.\n\nOmbros para trás, cabeça de um lado para o outro, e uma boa espreguiçadela. Devagar e sem forçar.\n\nGuarde para o próximo domingo. ☕\n\n#domingo #ombros #pescoço #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-27-0830.mp4"
+  },
+  {
+    "id": "2026-12-27-1230",
+    "data": "2026-12-27",
+    "hora": "12:30",
+    "modelo": "capa",
+    "fundo": "branco",
+    "sobre": "Terapias japonesas",
+    "titulo": "Seitai: olhar para o corpo como um todo.",
+    "texto": "整体 · sei (pôr em ordem) + tai (corpo)",
+    "legenda": "Seitai (整体) junta duas palavras japonesas: sei, pôr em ordem, e tai, corpo.\n\nÉ uma terapia manual japonesa que olha para o corpo como um todo: a postura, o equilíbrio, a forma como se move. Na NIPON é uma das técnicas que usamos, sempre depois de avaliar.\n\nGuarde para saber o que é quando ouvir falar.\n\n#seitai #terapiasjaponesas #culturajaponesa #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-27-1230.jpg"
+  },
+  {
+    "id": "2026-12-27-1900",
+    "data": "2026-12-27",
+    "hora": "19:00",
+    "modelo": "capa",
+    "fundo": "preto",
+    "zonas": [
+      "ombros"
+    ],
+    "sobre": "O Corpo Não Mente",
+    "titulo": "Domingo à noite. Os ombros já estão em segunda-feira.",
+    "texto": "O corpo antecipa. Reconhece-se?",
+    "legenda": "Domingo, 19h. Ainda não é segunda-feira, mas os ombros já estão a pensar nela.\n\nO corpo antecipa o que vem aí. Reconhece-se? 😄\n\nHoje à noite, deixe os ombros descer e respire fundo 3 vezes.\n\n#ocorponaomente #domingo #ombros #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-27-1900.jpg"
+  },
+  {
+    "id": "2026-12-27-2130",
+    "data": "2026-12-27",
+    "hora": "21:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "Quando foi a última vez que rodou o pescoço sem pensar nisso?"
+      },
+      {
+        "h": "Sem estalar. Sem forçar.",
+        "z": [
+          "pescoco"
+        ]
+      },
+      {
+        "s": "Experimente agora",
+        "h": "devagar, olhe por cima do ombro direito."
+      },
+      {
+        "h": "E agora por cima do esquerdo."
+      },
+      {
+        "h": "Um lado custou mais?",
+        "x": "Guarde e repita amanhã de manhã."
+      }
+    ],
+    "legenda": "Um teste simples, sem forçar: olhe devagar por cima de um ombro, depois do outro.\n\nSe um lado custar mais, é só uma pista sobre como o pescoço passou o dia. Se doer, pare.\n\nGuarde e repita amanhã de manhã.\n\n#pescoço #mobilidade #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-27-2130.mp4"
+  },
+  {
+    "id": "2026-12-28-0830",
+    "data": "2026-12-28",
+    "hora": "08:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "Os seus ombros vivem nas orelhas?"
+      },
+      {
+        "s": "Ao computador",
+        "h": "eles sobem sem pedir licença.",
+        "z": [
+          "ombros"
+        ]
+      },
+      {
+        "s": "Ao telefone",
+        "h": "sobem mais um pouco.",
+        "z": [
+          "ombros",
+          "pescoco"
+        ]
+      },
+      {
+        "h": "Agora, enquanto lê: deixe-os cair."
+      },
+      {
+        "h": "Sentiu a diferença?",
+        "x": "Envie ao colega do lado."
+      }
+    ],
+    "legenda": "Os ombros sobem sem pedir licença: ao computador, ao telefone, no trânsito.\n\nEnquanto lê isto, deixe-os cair. Sentiu a diferença?\n\nEnvie ao colega do lado. 😉\n\n#ombros #trabalhoaocomputador #pescoço #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-28-0830.mp4"
+  },
+  {
+    "id": "2026-12-28-1230",
+    "data": "2026-12-28",
+    "hora": "12:30",
+    "modelo": "capa",
+    "fundo": "branco",
+    "zonas": [
+      "costas"
+    ],
+    "sobre": "O Mapa da Dor",
+    "titulo": "Entre as omoplatas: a tensão que a mão não alcança.",
+    "texto": "Braços à frente do corpo, horas a fio: teclado, volante, telemóvel.",
+    "legenda": "O Mapa da Dor · Entre as omoplatas.\n\nÉ aquela tensão no meio das costas que não se alcança com a mão. Aparece muitas vezes em quem passa horas com os braços à frente do corpo: teclado, volante, telemóvel.\n\nReconhece esta sensação? Envie a quem se queixa sempre do mesmo sítio.\n\nSe a dor for forte ou não passar, fale com o seu médico.\n\n#mapadador #costas #omoplatas #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-28-1230.jpg"
+  },
+  {
+    "id": "2026-12-28-1900",
+    "data": "2026-12-28",
+    "hora": "19:00",
+    "modelo": "capa",
+    "fundo": "preto",
+    "sobre": "Terapias japonesas",
+    "titulo": "Anma: a massagem japonesa mais antiga.",
+    "texto": "按摩 · an (pressionar) + ma (friccionar)",
+    "legenda": "Anma (按摩) é a massagem japonesa mais antiga. O nome junta an, pressionar, e ma, friccionar.\n\nFeita com movimentos firmes e ritmados, foi a base de onde nasceram outras técnicas japonesas, como o Shiatsu.\n\nGuarde para conhecer as terapias japonesas uma a uma.\n\n#anma #terapiasjaponesas #culturajaponesa #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-28-1900.jpg"
+  },
+  {
+    "id": "2026-12-28-2130",
+    "data": "2026-12-28",
+    "hora": "21:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "O seu pescoço também trabalha oito horas por dia."
+      },
+      {
+        "s": "Segura a cabeça",
+        "h": "em cada e-mail, em cada reunião.",
+        "z": [
+          "pescoco"
+        ]
+      },
+      {
+        "s": "Sem pausas",
+        "h": "e sem fim de semana.",
+        "z": [
+          "pescoco",
+          "ombros"
+        ]
+      },
+      {
+        "h": "Hoje, dê-lhe uma pausa antes de dormir.",
+        "x": "Queixo atrás, 3 segundos, 5 vezes. Guarde."
+      }
+    ],
+    "legenda": "O pescoço segura a cabeça o dia inteiro, em cada e-mail e em cada reunião.\n\nAntes de dormir, dê-lhe uma pausa: recue o queixo, segure 3 segundos, repita 5 vezes. Sem forçar.\n\nGuarde para fazer hoje.\n\n#pescoço #trabalhoaocomputador #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-28-2130.mp4"
+  },
+  {
+    "id": "2026-12-29-0830",
+    "data": "2026-12-29",
+    "hora": "08:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "Metro de Telheiras, 8h30."
+      },
+      {
+        "h": "De pé, agarrado à barra.",
+        "z": [
+          "ombros"
+        ]
+      },
+      {
+        "s": "Sem dar por isso",
+        "h": "o peso vai todo para uma perna.",
+        "z": [
+          "ancas",
+          "lombar"
+        ]
+      },
+      {
+        "h": "Hoje: pés à largura das ancas, joelhos soltos.",
+        "z": [
+          "joelhos"
+        ]
+      },
+      {
+        "h": "A lombar agradece a viagem.",
+        "x": "Envie a um vizinho que apanha o metro consigo."
+      }
+    ],
+    "legenda": "De pé no metro, o peso vai quase sempre para uma perna só.\n\nHoje experimente: pés à largura das ancas, joelhos soltos, peso dividido pelos dois pés.\n\nEnvie a um vizinho que apanha o metro em Telheiras. 🚇\n\n#metro #lombar #postura #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-29-0830.mp4"
+  },
+  {
+    "id": "2026-12-29-1230",
+    "data": "2026-12-29",
+    "hora": "12:30",
+    "modelo": "lista",
+    "fundo": "branco",
+    "sobre": "Antes de Tratar",
+    "titulo": "Antes de tocar, perguntamos.",
+    "itens": [
+      "Onde dói, e desde quando?",
+      "O que piora e o que alivia?",
+      "Como dorme, como se senta, como trabalha?"
+    ],
+    "legenda": "Antes de Tratar · Antes de tocar, perguntamos.\n\nNa primeira avaliação, as mãos esperam. Primeiro queremos perceber onde dói, desde quando e como é o seu dia. Só depois se decide o que fazer.\n\nSiga a MAPA NIPON para compreender melhor o seu corpo.\n\n#antesdetratar #metodomapa #terapiasjaponesas #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-29-1230.jpg"
+  },
+  {
+    "id": "2026-12-29-1900",
+    "data": "2026-12-29",
+    "hora": "19:00",
+    "modelo": "passos",
+    "fundo": "preto",
+    "zonas": [
+      "costas",
+      "ombros"
+    ],
+    "sobre": "20 segundos",
+    "titulo": "Desperte as omoplatas",
+    "itens": [
+      "Sentado, afaste as costas do encosto.",
+      "Junte as omoplatas, como se segurasse um lápis entre elas.",
+      "Segure 5 segundos e solte devagar.",
+      "Repita 3 vezes."
+    ],
+    "legenda": "20 segundos para o meio das costas.\n\nUm gesto simples para quem passa o dia com os braços à frente do corpo. Devagar e sem forçar.\n\nSe sentir dor, pare.\n\nGuarde para fazer amanhã ao computador.\n\n#costas #omoplatas #pausaativa #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "imagem": "posts/2026-12-23/2026-12-29-1900.jpg"
+  },
+  {
+    "id": "2026-12-29-2130",
+    "data": "2026-12-29",
+    "hora": "21:30",
+    "modelo": "reel",
+    "fundo": "preto",
+    "quadros": [
+      {
+        "h": "Respire fundo agora."
+      },
+      {
+        "h": "Os ombros subiram?",
+        "z": [
+          "ombros"
+        ]
+      },
+      {
+        "s": "Muitas vezes",
+        "h": "respiramos com o peito e os ombros, e quase nada com a barriga.",
+        "z": [
+          "ombros",
+          "pescoco"
+        ]
+      },
+      {
+        "h": "Mão na barriga. Inspire e sinta-a encher."
+      },
+      {
+        "h": "Três vezes. Os ombros ficam onde estão.",
+        "x": "Guarde e repita antes de dormir."
+      }
+    ],
+    "legenda": "Respire fundo agora. Os ombros subiram?\n\nExperimente com a mão na barriga: inspire devagar e sinta-a encher, com os ombros quietos. Três vezes.\n\nGuarde e repita antes de dormir.\n\n#respiracao #ombros #dormir #mapadador #telheiras #lisboa",
+    "estado": "rascunho",
+    "video": "posts/2026-12-23/reel/2026-12-29-2130.mp4"
+  }
+]
